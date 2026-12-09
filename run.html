@@ -17,7 +17,62 @@
 </details>
 <main id="main">
 <h1>Run a case</h1>
-<!-- PAGE CONTENT -->
+<p class="lead">This page runs the cylinder examples by hand and changes one input. Do <a href="get-cube.html">Get CUBE</a> first, so that the short test has passed.</p>
+<section id="simulate" class="guide-step"><div class="step-heading"><span>1</span><h2>Run CUBE yourself</h2></div>
+  <p>CUBE needs two things: the program, called <code>cube</code>, and a <strong>parameter file</strong> ending in <code>.toml</code>. The parameter file holds every setting of the simulation. You will now start CUBE by hand, in the same way as on a cluster.</p>
+  <h3>Open a shell inside the container</h3>
+  <p>Open a command window in the <code>cube-cases</code> folder, as on <a href="get-cube.html#cases">Get CUBE</a>, and run this command:</p>
+  <div class="command"><div><span data-shell-label>Mac Terminal</span><button type="button" class="copy-command">Copy</button></div><pre><code data-command="shell">docker run --rm -it --init --shm-size=2g -v &quot;$PWD:/work&quot; --entrypoint bash cube:2026-b6d6cf6a</code></pre></div>
+  <p>If Docker reports <code>No such image</code>, follow <a href="help.html#no-such-image">this fix</a>.</p>
+  <p>The prompt changes to something like <code>ubuntu@3f2a…:/work$</code>. The name before <code>@</code> may differ on your computer, which is normal. You are now inside the container, and <strong><code>/work</code> is your <code>cube-cases</code> folder</strong>. Files that you save there stay on your computer after you leave the container.</p>
+  <h3>Make a folder for this run</h3>
+  <p>Each run gets its own folder, because CUBE overwrites old results in the folder where it runs. Copy the parameter file, the mesh and the cylinder shape into the new folder:</p>
+  <div class="command"><div><span>Inside the container</span><button type="button" class="copy-command">Copy</button></div><pre><code>mkdir -p my_runs/icns1
+cp cases/input_icns.toml cases/mesh_cylinder.bin cases/cylinder.stl my_runs/icns1/
+cd my_runs/icns1</code></pre></div>
+  <h3>Start the simulation</h3>
+  <p>Start with <strong>ICNS</strong>, the incompressible-flow example. It models wind passing a cylinder standing on the ground.</p>
+  <div class="command"><div><span>Inside the container</span><button type="button" class="copy-command">Copy</button></div><pre><code>mpiexec --bind-to none --oversubscribe -n 2 cube -p input_icns.toml | tee run.log</code></pre></div>
+  <dl class="result-files"><dt>mpiexec -n 2</dt><dd>Start two cooperating copies of the solver, called MPI processes. Keep it at 2 for your first run.</dd><dt>--bind-to none --oversubscribe</dt><dd>Let the computer place the processes freely. Keep these two options on a laptop.</dd><dt>cube -p input_icns.toml</dt><dd>Run the <code>cube</code> program with this parameter file.</dd><dt>| tee run.log</dt><dd>Show the progress on the screen and also save it in <code>run.log</code>.</dd></dl>
+  <p><strong>This is a longer run.</strong> The full ICNS example took about 8 minutes in our test. The step number in the first column rises as it runs. <span data-platform="windows mac-arm mac-intel">Keep Docker Desktop and the command window open.</span><span data-platform="linux" hidden>Keep the Docker service running and leave Terminal open.</span> Prevent the computer from entering sleep during the run. To stop a run early, press <strong>Ctrl + C</strong>.</p>
+  <div class="expected success"><span>A finished run ends with</span><pre><code> elapse time =   …   (sec)
+ normal end.</code></pre><p>The time will differ on your computer. <code>normal end.</code> means that CUBE finished successfully.</p></div>
+  <details><summary>Optional: run the compressible example (CNS)</summary><p>CNS uses its own parameter file and its own run folder. This full example took about 10 minutes in our test. Run one full example at a time on a small laptop.</p><div class="command"><div><span>Inside the container</span><button type="button" class="copy-command">Copy</button></div><pre><code>cd /work
+mkdir -p my_runs/cns1
+cp cases/input_cns.toml cases/mesh_cylinder.bin cases/cylinder.stl my_runs/cns1/
+cd my_runs/cns1
+mpiexec --bind-to none --oversubscribe -n 2 cube -p input_cns.toml | tee run.log</code></pre></div></details>
+  <details><summary>Optional: the one-line shortcut</summary><p>The supplied launcher does the same work with one command, from the <code>cube-cases</code> folder <strong>outside</strong> the container. It makes a new folder under <code>runs</code> and checks the output for you.</p><div class="command"><div><span data-shell-label>Mac Terminal</span><button type="button" class="copy-command">Copy</button></div><pre><code data-command="icns">sh run.sh icns 2</code></pre></div></details>
+  <div class="checkpoint"><strong>Completion check:</strong> the run prints <code>normal end.</code> and the prompt returns. Stay inside the container for the next step. When you are finished with CUBE, type <code>exit</code> to leave it.</div>
+</section>
+
+<section id="edit" class="guide-step"><div class="step-heading"><span>2</span><h2>Change one input and run again</h2></div>
+  <p>You edit a normal text file ending in <code>.toml</code>. You do not edit or rebuild the CUBE program.</p>
+  <p>First make a new run folder, so that your first result stays safe:</p>
+  <div class="command"><div><span>Inside the container</span><button type="button" class="copy-command">Copy</button></div><pre><code>cd /work
+mkdir -p my_runs/icns2
+cp cases/input_icns.toml cases/mesh_cylinder.bin cases/cylinder.stl my_runs/icns2/
+cd my_runs/icns2</code></pre></div>
+  <p>Now edit the copy on your computer. You do not need an editor inside the container.</p>
+  <ol><li>In your <code>cube-cases</code> folder, open <strong>my_runs</strong>, then <strong>icns2</strong>.</li><li data-platform="windows" hidden>Right-click <strong>input_icns.toml</strong>, choose <strong>Open with</strong>, then <strong>Notepad</strong>. When saving, keep the name <code>input_icns.toml</code>; do not add <code>.txt</code>.</li><li data-platform="mac-arm mac-intel">Right-click <strong>input_icns.toml</strong>, choose <strong>Open With → TextEdit</strong>. It should open as plain text. Keep the <code>.toml</code> extension when saving. Do not use Word or Pages.</li><li data-platform="linux" hidden>Open <strong>input_icns.toml</strong> with the desktop’s plain-text editor, such as Text Editor or Kate. Keep the <code>.toml</code> filename when saving.</li><li>Find the <strong>[time]</strong> section and change only <strong>T_end</strong> as shown below. Leave <strong>dt</strong> unchanged.</li></ol>
+  <div class="edit-example"><div><strong>Original</strong><pre><code>[time]
+dt = 5.0e-5
+T_end = 0.05</code></pre></div><div><strong>Shorter practice run</strong><pre><code>[time]
+dt = 5.0e-5
+T_end = 0.005</code></pre></div></div>
+  <p>Save the file, then run CUBE again from the <code>icns2</code> folder:</p>
+  <div class="command"><div><span>Inside the container</span><button type="button" class="copy-command">Copy</button></div><pre><code>mpiexec --bind-to none --oversubscribe -n 2 cube -p input_icns.toml | tee run.log</code></pre></div>
+  <p>This runs 100 steps instead of 1,000. Its final flow and force will differ from the full example, which is expected. The original file in <code>cases</code> stays unchanged.</p>
+  <p>Keep output folder names such as <code>./output_icns/</code> in their original form. For CNS, retain the positive <code>density</code> entry under <code>[initial_condition]</code>.</p>
+  <h3 id="parameter-guides">Parameter guides</h3>
+  <p>Every key in the <code>.toml</code> files is explained in three PDF guides for CUBE <code>b6d6cf6a</code>. Each row lists one key, its options and its default value.</p>
+  <div class="result-files" style="margin-bottom:1.15em"><dl><dt><a href="reference/cube_params_common.pdf" target="_blank" rel="noopener">cube_params_common.pdf</a></dt><dd>Keys used by both solvers, such as the mesh, the time step, the fluid and the output (9 pages).</dd><dt><a href="reference/cube_params_icns.pdf" target="_blank" rel="noopener">cube_params_icns.pdf</a></dt><dd>Keys read only by the ICNS solver (5 pages).</dd><dt><a href="reference/cube_params_cns.pdf" target="_blank" rel="noopener">cube_params_cns.pdf</a></dt><dd>Keys read only by the CNS solver (4 pages).</dd></dl></div>
+  <p>The same three files are in the <code>reference</code> folder inside your <code>cube-cases</code> folder.</p>
+  <div class="checkpoint"><strong>You have changed a case when:</strong> the <code>icns2</code> run stops at step 100 and prints <code>normal end.</code></div>
+</section>
+
+<p>For a bigger example, try the optional <a href="drone.html">drone example</a>.</p>
+<p class="next-link">Next: <a href="results.html">See the results</a></p>
 </main>
 <footer class="guide-footer"><p>CUBE version <code>2026-b6d6cf6a</code>. Workshop attendees: the original workshop guide is <a href="workshop-guide.html">here</a>.</p></footer>
 </div>

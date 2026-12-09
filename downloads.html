@@ -17,7 +17,31 @@
 </details>
 <main id="main">
 <h1>Downloads</h1>
-<!-- PAGE CONTENT -->
+<p class="lead">Every file in one place. Each file has a SHA-256 checksum, which you can use to check that a download is complete. <a href="get-cube.html">Get CUBE</a> shows how to use the CUBE files.</p>
+
+<h2 id="cube">CUBE</h2>
+<p>The CUBE image holds the CUBE programs, the CUBE library and the example programs. Download the file for your computer and load it with <code>docker load -i</code>.</p>
+<div class="command" data-needs-public><div><span>Or download it with Docker</span><button type="button" class="copy-command">Copy</button></div><pre><code>docker pull ghcr.io/balerahul/cube:2026-b6d6cf6a</code></pre></div>
+<p class="small" data-needs-public-note>The <code>docker pull</code> way is available soon. Use the files below for now.</p>
+<ul class="download-list">
+  <li data-file="cube-2026-b6d6cf6a-arm64.tar.gz" data-bytes="203979361"><a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-2026-b6d6cf6a/cube-2026-b6d6cf6a-arm64.tar.gz">cube-2026-b6d6cf6a-arm64.tar.gz</a> (204 MB): the CUBE image for Apple Silicon Macs and ARM64 Linux.<small>SHA-256: 21bcc815be18a9125972a6c2872cfa3da30a3982285d3c16ef5dcfc178b47e19 · <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-2026-b6d6cf6a/cube-2026-b6d6cf6a-arm64.tar.gz.sha256">.sha256 file</a></small></li>
+  <li data-file="cube-2026-b6d6cf6a-amd64.tar.gz" data-bytes="292540126"><a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-2026-b6d6cf6a/cube-2026-b6d6cf6a-amd64.tar.gz">cube-2026-b6d6cf6a-amd64.tar.gz</a> (293 MB): the CUBE image for Windows, Intel Macs and Intel/AMD Linux.<small>SHA-256: 7a76894316544cd02f47e82af8d0e1ffbb35172af8d4ff774311781242b6f025 · <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-2026-b6d6cf6a/cube-2026-b6d6cf6a-amd64.tar.gz.sha256">.sha256 file</a></small></li>
+  <li data-file="cube-example-cases-2026-b6d6cf6a.zip" data-bytes="558597"><a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-2026-b6d6cf6a/cube-example-cases-2026-b6d6cf6a.zip">cube-example-cases-2026-b6d6cf6a.zip</a> (0.6 MB): the cylinder example cases, their mesh, the parameter guides and the launchers. For every computer.<small>SHA-256: 45eeb5f74071e4654dd8db8eaf82ca68e30726b6f249c1dec434c9d6d505049c · <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-2026-b6d6cf6a/cube-example-cases-2026-b6d6cf6a.zip.sha256">.sha256 file</a></small></li>
+  <li data-file="cube-example-programs-2026-b6d6cf6a.zip" data-bytes="4215680"><a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-2026-b6d6cf6a/cube-example-programs-2026-b6d6cf6a.zip">cube-example-programs-2026-b6d6cf6a.zip</a> (4.2 MB): the 17 example programs from the image, to read on your own computer. For every computer.<small>SHA-256: b61f88851d6493d9a6be24c887c7d07880f1fd390770168938e6d0b9f2ace100 · <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-2026-b6d6cf6a/cube-example-programs-2026-b6d6cf6a.zip.sha256">.sha256 file</a></small></li>
+</ul>
+<div class="terms"><strong>Terms of use.</strong> CUBE is free for non-commercial research and teaching only. Do not share the CUBE files; point others to this site instead. Every publication that uses CUBE results must cite N. Jansson, R. Bale, K. Onishi, M. Tsubokura, “CUBE: A scalable framework for large-scale industrial simulations”, IJHPCA 33(4), 678–698 (2019). The full terms are in <a href="LICENSE-CUBE.txt">LICENSE-CUBE.txt</a>.</div>
+
+<h2 id="gridgene">GridGene</h2>
+<p>GridGene makes CUBE meshes from STL files. It is a Windows program. Extract the ZIP and start <code>BCM3D_GridGene.exe</code>.</p>
+<ul class="download-list">
+  <li data-file="GridGene-20200127.zip" data-bytes="4886452"><a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/gridgene-workshop-2026/GridGene-20200127.zip">GridGene-20200127.zip</a> (4.9 MB): GridGene for Windows (version 2020-01-27).<small>SHA-256: c5ee5c66801f39b21f112035fbfbf91b2ee001723dd1de96229b8b7f4a34c387 · <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/gridgene-workshop-2026/GridGene-20200127.zip.sha256">.sha256 file</a></small></li>
+</ul>
+
+<h2 id="paraview">ParaView</h2>
+<p>ParaView shows CUBE results. Download it from <a href="https://www.paraview.org/download/">ParaView’s own download page</a>. <a href="results.html">See results</a> shows how to open CUBE output in it.</p>
+
+<h2 id="workshop">For workshop attendees</h2>
+<p>The CUBE workshop at IIT Madras (28–29 November 2026) used an earlier package. It is still available as the <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/tag/workshop-2026-b6d6cf6a">workshop release</a>, with the <a href="workshop-guide.html">original workshop guide</a>. New users should use the files above.</p>
 </main>
 <footer class="guide-footer"><p>CUBE version <code>2026-b6d6cf6a</code>. Workshop attendees: the original workshop guide is <a href="workshop-guide.html">here</a>.</p></footer>
 </div>

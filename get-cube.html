@@ -17,7 +17,63 @@
 </details>
 <main id="main">
 <h1>Get CUBE</h1>
-<!-- PAGE CONTENT -->
+<p class="lead">You need two things: the <strong>CUBE image</strong>, which holds the CUBE programs, and the <strong>example cases</strong>, which hold the input files. This page gets both and runs a short test.</p>
+<p>Do <a href="setup.html">Set up Docker</a> first. The selected computer is <strong data-computer-label>Mac with Apple Silicon</strong>.</p>
+
+<section id="image" class="guide-step"><div class="step-heading"><span>1</span><h2>Get the CUBE image</h2></div>
+  <p>There are two ways. Use one of them.</p>
+  <h3>Way A: download it with Docker</h3>
+  <p class="attention" data-needs-public-note><strong>Available soon.</strong> This way does not work yet. Use way B for now.</p>
+  <p>Open a command window (as in <a href="setup.html#check">Set up Docker, section 3</a>) and run these two commands. The first one downloads about 200 to 300 MB. The second one gives the image its short name.</p>
+  <div class="command" data-needs-public><div><span data-shell-label>Mac Terminal</span><button type="button" class="copy-command">Copy</button></div><pre><code>docker pull ghcr.io/balerahul/cube:2026-b6d6cf6a</code></pre></div>
+  <div class="command"><div><span data-shell-label>Mac Terminal</span><button type="button" class="copy-command">Copy</button></div><pre><code>docker tag ghcr.io/balerahul/cube:2026-b6d6cf6a cube:2026-b6d6cf6a</code></pre></div>
+  <h3>Way B: download the image file</h3>
+  <p data-arch="arm64">Download <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-2026-b6d6cf6a/cube-2026-b6d6cf6a-arm64.tar.gz">cube-2026-b6d6cf6a-arm64.tar.gz</a> (204 MB). This file is for Apple Silicon Macs and ARM64 Linux.</p>
+  <p data-arch="amd64" hidden>Download <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-2026-b6d6cf6a/cube-2026-b6d6cf6a-amd64.tar.gz">cube-2026-b6d6cf6a-amd64.tar.gz</a> (293 MB). This file is for Windows, Intel Macs and Intel/AMD Linux.</p>
+  <p>Leave the file packed. Open a command window in your Downloads folder:</p>
+  <div class="command" data-platform="mac-arm mac-intel linux"><div><span data-shell-label>Mac Terminal</span><button type="button" class="copy-command">Copy</button></div><pre><code>cd ~/Downloads</code></pre></div>
+  <div class="command" data-platform="windows" hidden><div><span>Windows PowerShell</span><button type="button" class="copy-command">Copy</button></div><pre><code>cd $HOME\Downloads</code></pre></div>
+  <p>Then load the image into Docker. This can take a few minutes.</p>
+  <div class="command" data-arch="arm64"><div><span data-shell-label>Mac Terminal</span><button type="button" class="copy-command">Copy</button></div><pre><code>docker load -i cube-2026-b6d6cf6a-arm64.tar.gz</code></pre></div>
+  <div class="command" data-arch="amd64" hidden><div><span data-shell-label>Mac Terminal</span><button type="button" class="copy-command">Copy</button></div><pre><code>docker load -i cube-2026-b6d6cf6a-amd64.tar.gz</code></pre></div>
+  <div class="expected"><span>Expected last line</span><pre><code>Loaded image: cube:2026-b6d6cf6a</code></pre></div>
+  <p>Each file has a checksum file next to it on the <a href="downloads.html">Downloads</a> page, if you want to check the download.</p>
+  <div class="checkpoint"><strong>Check before continuing:</strong> the command <code>docker images</code> lists <code>cube</code> with the tag <code>2026-b6d6cf6a</code>. If not, see <a href="help.html#no-such-image">Help</a>.</div>
+</section>
+
+<section id="cases" class="guide-step"><div class="step-heading"><span>2</span><h2>Get the example cases</h2></div>
+  <p>Download <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-2026-b6d6cf6a/cube-example-cases-2026-b6d6cf6a.zip">cube-example-cases-2026-b6d6cf6a.zip</a> (0.6 MB). It holds the cylinder cases, their mesh, the parameter guides and two launchers. The same ZIP works on every computer.</p>
+  <div data-platform="mac-arm mac-intel"><ol><li>Open <strong>Finder → Downloads</strong>.</li><li>Double-click the ZIP. Safari may already have extracted it.</li><li>Open the folder <strong>cube-cases</strong>. If there is an outer folder with the ZIP’s name, open that first.</li></ol></div>
+  <div data-platform="windows" hidden><ol><li>Open <strong>File Explorer → Downloads</strong>.</li><li>Right-click the ZIP and choose <strong>Extract All…</strong>, then <strong>Extract</strong>.</li><li>Open the extracted folders until you see <strong>run.ps1</strong> and <strong>cases</strong> together. That folder is <strong>cube-cases</strong>.</li></ol><div class="attention">Use the extracted folder, not the preview of the ZIP’s contents.</div></div>
+  <div data-platform="linux" hidden><ol><li>Open the file manager and find the ZIP, normally in <strong>Downloads</strong>.</li><li>Right-click it and choose <strong>Extract Here</strong> or <strong>Extract…</strong>.</li><li>Open the folder <strong>cube-cases</strong>.</li></ol><p>Extract the files as your normal user, into a folder you own.</p></div>
+  <p>Use a normal local folder. Avoid a network drive or a folder that OneDrive or iCloud is syncing while CUBE runs.</p>
+  <h3>Open a command window in the cube-cases folder</h3>
+  <div data-platform="mac-arm mac-intel"><ol><li>In Terminal, type <code>cd</code> followed by <strong>one space</strong>. Do not press Return yet.</li><li>In Finder, go up one level with <strong>Command + ↑</strong>, so that you can see the <strong>cube-cases</strong> folder itself.</li><li>Drag that folder into the Terminal window. Its full location appears after <code>cd</code>.</li><li>Press <strong>Return</strong>.</li></ol></div>
+  <div data-platform="windows" hidden><ol><li>In File Explorer, open the <strong>cube-cases</strong> folder.</li><li>Click the <strong>address bar</strong> at the top of File Explorer (not the search box).</li><li>Type <code>powershell</code> and press <strong>Enter</strong>. A PowerShell window opens in this folder.</li></ol></div>
+  <div data-platform="linux" hidden><ol><li>Open the <strong>cube-cases</strong> folder in the file manager.</li><li>Right-click a blank area and choose <strong>Open in Terminal</strong>, if your desktop has it.</li><li>Otherwise, type <code>cd</code> and one space in Terminal, drag the folder into the window, and press <strong>Enter</strong>.</li></ol></div>
+  <p>Check the folder with this command:</p>
+  <div class="command"><div><span data-shell-label>Mac Terminal</span><button type="button" class="copy-command">Copy</button></div><pre><code data-command="list">ls</code></pre></div>
+  <div class="checkpoint"><strong>Check before continuing:</strong> the list shows <code>run.sh</code>, <code>run.ps1</code>, <code>cases</code> and <code>reference</code>.</div>
+</section>
+
+<section id="test" class="guide-step"><div class="step-heading"><span>3</span><h2>Run the short test</h2></div>
+  <div data-platform="windows" hidden><p>Windows may block scripts that come from a download. For this launcher, run this once:</p><div class="command"><div><span>Windows PowerShell</span><button type="button" class="copy-command">Copy</button></div><pre><code>Unblock-File .\run.ps1</code></pre></div><p>No output means it worked. If PowerShell says “running scripts is disabled”, see <a href="help.html#scripts-disabled">Help</a>.</p></div>
+  <p>First check that the launcher finds the image:</p>
+  <div class="command"><div><span data-shell-label>Mac Terminal</span><button type="button" class="copy-command">Copy</button></div><pre><code data-command="setup">sh run.sh setup</code></pre></div>
+  <div class="expected"><span>Expected</span><pre><code>CUBE image ready. Next: <span data-launcher>sh run.sh</span> smoke</code></pre></div>
+  <p>Then run the short test. It runs ten simulation steps and checks the output. It takes a few seconds.</p>
+  <div class="command"><div><span data-shell-label>Mac Terminal</span><button type="button" class="copy-command">Copy</button></div><pre><code data-command="smoke">sh run.sh smoke</code></pre></div>
+  <div class="expected success"><span>Expected last line</span><pre><code>PASS: execution and output checks. See README for full-case reference values.</code></pre></div>
+  <p>The test writes its results into a new folder under <code>runs</code> in your cube-cases folder.</p>
+  <div class="checkpoint"><strong>CUBE works when PASS appears.</strong> Next, <a href="run.html">run a full case</a>.</div>
+</section>
+
+<section id="programs" class="guide-step"><h2>Optional: the example programs</h2>
+  <p>The CUBE image also holds 17 example programs (Fortran source code with a Makefile) for ICNS, CNS, ICMP, ICFSI and RTE. You build them inside the image, as shown on <a href="build.html">Build your own program</a>. To read them on your own computer, download <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-2026-b6d6cf6a/cube-example-programs-2026-b6d6cf6a.zip">cube-example-programs-2026-b6d6cf6a.zip</a> (4.2 MB). It is an exact copy of the examples inside the image.</p>
+</section>
+
+<div class="terms"><strong>Terms of use.</strong> CUBE is free for non-commercial research and teaching only. Do not share the CUBE files; point others to this site instead. Every publication that uses CUBE results must cite N. Jansson, R. Bale, K. Onishi, M. Tsubokura, “CUBE: A scalable framework for large-scale industrial simulations”, IJHPCA 33(4), 678–698 (2019). The full terms are in <a href="LICENSE-CUBE.txt">LICENSE-CUBE.txt</a>.</div>
+<p class="next-link">Next: <a href="run.html">Run a case</a></p>
 </main>
 <footer class="guide-footer"><p>CUBE version <code>2026-b6d6cf6a</code>. Workshop attendees: the original workshop guide is <a href="workshop-guide.html">here</a>.</p></footer>
 </div>

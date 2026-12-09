@@ -39,7 +39,7 @@ make</code></pre></div>
 <section id="post" class="guide-step"><div class="step-heading"><span>3</span><h2>Look at the results</h2></div>
   <p>Example programs write PLOT3D output into <code>./output/</code>. <code>mpipost</code> turns it into files that ParaView can open:</p>
   <div class="command"><div><span>Inside the container</span><button type="button" class="copy-command">Copy</button></div><pre><code>mpipost -m 1 -r output -o post -b 20 -e 20 -i 1</code></pre></div>
-  <p>Open the files in <code>post</code> with ParaView’s PLOT3D reader, as on <a href="results.html">See the results</a>. <code>p3dpost</code> is a second post-processing program in the image.</p>
+  <p>For Dam_break, this writes <code>post/mesh.xyz</code> and <code>post/field_0000000020.q</code>. Open them with ParaView’s PLOT3D reader, as on <a href="results.html">See the results</a>: choose <code>mesh.xyz</code> first, then the <code>.q</code> file as the Q file. <code>p3dpost</code> is a second post-processing program in the image.</p>
   <details><summary>mpipost crashes with -mb</summary><p>In this version, the option <code>-mb</code> (merge blocks) crashes <code>mpipost</code> on the ICMP Dam_break output. Leave it out.</p></details>
 </section>
 

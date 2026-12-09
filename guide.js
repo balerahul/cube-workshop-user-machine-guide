@@ -18,10 +18,13 @@
   const stored = choices[fromLink] ? fromLink : load('cube-guide-platform');
   const linuxArch = $('linux-architecture');
   const linuxDistro = $('linux-distribution');
-  const arch = () => linuxArch ? linuxArch.value : (['amd64','arm64'].includes(load('cube-guide-linux-arch')) ? load('cube-guide-linux-arch') : 'amd64');
-  const distro = () => linuxDistro ? linuxDistro.value : (['ubuntu','debian','other'].includes(load('cube-guide-linux-distro')) ? load('cube-guide-linux-distro') : 'ubuntu');
-  if (linuxArch) linuxArch.value = arch();
-  if (linuxDistro) linuxDistro.value = distro();
+  // Start from the saved Linux choices; the selects (on every page) then hold the current values.
+  const savedArch = ['amd64','arm64'].includes(load('cube-guide-linux-arch')) ? load('cube-guide-linux-arch') : 'amd64';
+  const savedDistro = ['ubuntu','debian','other'].includes(load('cube-guide-linux-distro')) ? load('cube-guide-linux-distro') : 'ubuntu';
+  if (linuxArch) linuxArch.value = savedArch;
+  if (linuxDistro) linuxDistro.value = savedDistro;
+  const arch = () => linuxArch ? linuxArch.value : savedArch;
+  const distro = () => linuxDistro ? linuxDistro.value : savedDistro;
   let current = 'mac-arm';
 
   function showDistro() {

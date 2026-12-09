@@ -24,6 +24,7 @@
   <p>Download the ZIP that matches your computer. It holds the drone program and its input files. It runs with the CUBE image from <a href="get-cube.html">Get CUBE</a>, so no other Docker image is needed.</p>
   <div class="download-panel"><a class="primary-button" href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/workshop-2026-b6d6cf6a/cube-drone-10mm-arm64.zip">Mac (Apple Silicon) or ARM64 Linux</a><p class="filename">cube-drone-10mm-arm64.zip (1.6 MB)</p><a class="primary-button" href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/workshop-2026-b6d6cf6a/cube-drone-10mm-intel-amd.zip">Windows, Intel Mac or Intel/AMD Linux</a><p class="filename">cube-drone-10mm-intel-amd.zip (1.7 MB)</p></div>
   <p>Extract the ZIP inside your <code>cube-cases</code> folder, so that you have the folder <code>cube-cases/cube-drone</code>.</p>
+  <p class="small">The <code>README.txt</code> inside the drone ZIP was written for the workshop package and its guide. Follow this page instead: the drone program runs with the CUBE image from Get CUBE.</p>
   <h3>Run the hover</h3>
   <p>Open a shell inside the container with the command from <a href="run.html">Run a case</a>. Then copy these commands. Each run gets its own folder, because a run overwrites the results in its folder.</p>
   <div class="command"><div><span>Inside the container</span><button type="button" class="copy-command">Copy</button></div><pre><code>cd /work
@@ -34,7 +35,7 @@ cd my_runs/hover
 mpiexec --bind-to none --oversubscribe -n 2 /work/cube-drone/cube_drone -p input_hover.toml | tee run.log</code></pre></div>
   <p><strong>This is a long run.</strong> The hover took about 24 minutes with 2 processes on an Apple Silicon Mac in our test, and it used about 1.2 GB of memory. Prevent the computer from entering sleep during the run. To stop a run early, press <strong>Ctrl + C</strong>.</p>
   <div class="expected success"><span>A finished run ends with</span><pre><code> elapse time =   …   (sec)
- normal end.</code></pre></div>
+ normal end.</code></pre><p>CUBE prints <code>normal end.</code> even when a run blew up, so also search <code>run.log</code> for <code>NaN</code>: if it appears, the run failed.</p></div>
   <h3>See where the drone went</h3>
   <div class="command"><div><span>Inside the container</span><button type="button" class="copy-command">Copy</button></div><pre><code>sh /work/cube-drone/drone_summary.sh</code></pre></div>
   <div class="expected"><span>Result of our hover test</span><pre><code>time             0.3000 s

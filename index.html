@@ -11,13 +11,43 @@
 <header class="site-header"><a href="index.html" class="brand"><svg width="34" height="38" viewBox="0 0 34 38" aria-hidden="true"><path d="M17 2 32 10v18l-15 8L2 28V10Z" fill="#e9f3fa" stroke="#155e9b" stroke-width="2"/><path d="m2 10 15 8 15-8M17 18v18" fill="none" stroke="#155e9b" stroke-width="2"/></svg><span>CUBE <small>On your own computer · 2026</small></span></a><a class="header-help" href="help.html">Help</a></header>
 <nav class="site-nav" aria-label="Pages"><a href="index.html" aria-current="page">Home</a><a href="setup.html">Set up Docker</a><a href="get-cube.html">Get CUBE</a><a href="run.html">Run a case</a><a href="drone.html">Drone</a><a href="results.html">See results</a><a href="build.html">Build a program</a><a href="downloads.html">Downloads</a><a href="help.html">Help</a></nav>
 <div class="page-wrap">
-<details class="os-switch"><summary>Your computer: <strong data-computer-label>Mac with Apple Silicon</strong> <span class="os-change">(change)</span></summary>
+<details class="os-switch" id="picker" open><summary>Your computer: <strong data-computer-label>Mac with Apple Silicon</strong> <span class="os-change">(change)</span></summary>
 <p class="pick-first" data-no-choice hidden>Pick your computer, so that this site shows the right steps and commands.</p>
-<fieldset class="platform-picker"><legend>Select your operating system</legend><div class="platform-options"><button type="button" data-choose-platform="windows" aria-pressed="false">Windows <small>Intel or AMD processor</small></button><button type="button" data-choose-platform="mac-arm" aria-pressed="true">Mac <small>Apple Silicon / M-series</small></button><button type="button" data-choose-platform="mac-intel" aria-pressed="false">Mac <small>Intel processor</small></button><button type="button" data-choose-platform="linux" aria-pressed="false">Linux <small>Ubuntu, Debian and other distributions</small></button></div><div class="linux-options" data-platform="linux" hidden><label for="linux-architecture">Processor architecture<select id="linux-architecture"><option value="amd64">x86_64 — Intel / AMD (64-bit)</option><option value="arm64">aarch64 / arm64 — ARM64</option></select></label><label for="linux-distribution">Linux distribution<select id="linux-distribution"><option value="ubuntu">Ubuntu</option><option value="debian">Debian</option><option value="other">Another distribution</option></select></label><p class="small">Use the commands in step 1 to confirm these selections. The installation commands in step 2 follow the selected distribution.</p></div><p id="platform-status" aria-live="polite">Showing the Mac with Apple Silicon instructions.</p><p class="small">Confirm your processor and, for Linux, your distribution in step 1 before downloading.</p></fieldset>
+<fieldset class="platform-picker"><legend>Select your operating system</legend><div class="platform-options"><button type="button" data-choose-platform="windows" aria-pressed="false">Windows <small>Intel or AMD processor</small></button><button type="button" data-choose-platform="mac-arm" aria-pressed="true">Mac <small>Apple Silicon / M-series</small></button><button type="button" data-choose-platform="mac-intel" aria-pressed="false">Mac <small>Intel processor</small></button><button type="button" data-choose-platform="linux" aria-pressed="false">Linux <small>Ubuntu, Debian and other distributions</small></button></div><div class="linux-options" data-platform="linux" hidden><label for="linux-architecture">Processor architecture<select id="linux-architecture"><option value="amd64">x86_64 — Intel / AMD (64-bit)</option><option value="arm64">aarch64 / arm64 — ARM64</option></select></label><label for="linux-distribution">Linux distribution<select id="linux-distribution"><option value="ubuntu">Ubuntu</option><option value="debian">Debian</option><option value="other">Another distribution</option></select></label><p class="small">The <a href="setup.html#computer">Set up Docker</a> page shows how to check these. Its install commands follow the distribution you pick.</p></div><p class="small">Not sure which one you have? The <a href="setup.html#computer">Set up Docker</a> page shows how to check.</p></fieldset>
 </details>
 <main id="main">
-<h1>CUBE on your own computer</h1>
-<!-- PAGE CONTENT -->
+<section class="intro">
+  <p class="guide-kicker">CUBE</p><h1>CUBE on your own computer</h1>
+  <p class="lead">CUBE is a flow simulation program. This site shows how to run it on Windows, macOS or Linux with Docker. You do not need the CUBE source code, a compiler or a cluster account.</p>
+  <p>Pick your computer in the box above, so that every page shows the right steps. Then follow the boxes in order, starting with <strong>Set up Docker</strong>.</p>
+</section>
+<div class="boxes">
+  <a class="box" href="setup.html"><strong>1. Set up Docker</strong><span>Check your computer, install Docker and check that it works.</span></a>
+  <a class="box" href="get-cube.html"><strong>2. Get CUBE</strong><span>Get the CUBE image and the example files.</span></a>
+  <a class="box" href="run.html"><strong>3. Run a case</strong><span>Run the cylinder examples and change an input.</span></a>
+  <a class="box" href="results.html"><strong>4. See results</strong><span>Open the results in ParaView.</span></a>
+  <a class="box" href="build.html"><strong>5. Build your own program</strong><span>Compile an example program with the CUBE library and change it.</span></a>
+  <a class="box" href="downloads.html"><strong>Downloads</strong><span>Every file in one place: CUBE, the examples, GridGene and ParaView.</span></a>
+  <a class="box" href="help.html"><strong>Help</strong><span>What to do when something goes wrong.</span></a>
+</div>
+<figure class="concept"><a href="assets/what-is-docker.svg" target="_blank"><img src="assets/what-is-docker.svg" alt="Docker runs the preinstalled CUBE program while inputs and results remain in a local folder." width="1040" height="420"></a><figcaption>Docker runs CUBE. Your input files and results stay in a normal folder on your computer. Select the picture to enlarge it.</figcaption></figure>
+<details class="glossary"><summary>Key terms</summary><dl><dt>Docker Desktop</dt><dd>An application you install on Windows or macOS. CUBE runs inside it.</dd><dt>Docker Engine</dt><dd>The Docker service on Linux. It runs in the background and is controlled from Terminal.</dd><dt>Docker image</dt><dd>A package that holds the compiled CUBE programs, the CUBE library and everything they need.</dd><dt>Container</dt><dd>A running copy of the image. The <code>docker run</code> command starts one, and Docker removes it when it stops. Your result files stay in your folder.</dd><dt>Terminal / PowerShell</dt><dd>An application for typing commands. This site gives every command you need.</dd></dl></details>
+<div class="attention"><strong>What has been tested.</strong> The Apple Silicon (arm64) image was tested directly on a Mac. The Intel/AMD (amd64) image was tested only in emulation on a Mac, not yet on a real Intel or AMD computer. If something does not work on your computer, see <a href="help.html">Help</a>.</div>
+<noscript><div class="attention">This site needs JavaScript to show the steps for your computer. Turn on JavaScript and reload the page.</div></noscript>
+<script>
+// Old one-page links (index.html#step) go to the matching new page.
+const OLD_ANCHORS = {
+  "computer": "setup.html", "docker": "setup.html",
+  "download": "get-cube.html", "unpack": "get-cube.html", "terminal": "get-cube.html",
+  "load": "get-cube.html", "test": "get-cube.html",
+  "simulate": "run.html", "edit": "run.html", "parameter-guides": "run.html",
+  "results": "results.html", "drone": "drone.html", "drone-settings": "drone.html",
+  "gridgene": "downloads.html",
+  "help": "help.html#help", "scripts-disabled": "help.html#scripts-disabled",
+  "no-such-image": "help.html#no-such-image"
+};
+(() => { const target = OLD_ANCHORS[location.hash.slice(1)]; if (target) location.replace(target); })();
+</script>
 </main>
 <footer class="guide-footer"><p>CUBE version <code>2026-b6d6cf6a</code>. Workshop attendees: the original workshop guide is <a href="workshop-guide.html">here</a>.</p></footer>
 </div>

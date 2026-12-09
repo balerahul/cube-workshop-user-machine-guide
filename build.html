@@ -17,7 +17,46 @@
 </details>
 <main id="main">
 <h1>Build your own program</h1>
-<!-- PAGE CONTENT -->
+<p class="lead">The CUBE image also holds the CUBE library and a Fortran compiler. You can build the example programs, change them, and write your own program in the same way. You build and run everything inside the image.</p>
+<p>Do <a href="get-cube.html">Get CUBE</a> first. These programs need no example cases ZIP.</p>
+
+<section id="shell" class="guide-step"><div class="step-heading"><span>1</span><h2>Open a shell inside the image</h2></div>
+  <p>Open a command window in a folder for your work, for example the <code>cube-cases</code> folder from Get CUBE. Then run:</p>
+  <div class="command"><div><span data-shell-label>Mac Terminal</span><button type="button" class="copy-command">Copy</button></div><pre><code data-command="shell">docker run --rm -it --init --shm-size=2g -v &quot;$PWD:/work&quot; --entrypoint bash cube:2026-b6d6cf6a</code></pre></div>
+  <p>The prompt ends with <code>/work$</code>. <code>/work</code> is the folder in which you started the command, so files that you save there stay on your computer.</p>
+</section>
+
+<section id="example" class="guide-step"><div class="step-heading"><span>2</span><h2>Build and run an example</h2></div>
+  <p>The examples in <code>/opt/cube/examples</code> are read only. Copy one into <code>/work</code> first. This example is a dam break (ICMP, two fluids):</p>
+  <div class="command"><div><span>Inside the container</span><button type="button" class="copy-command">Copy</button></div><pre><code>cp -r /opt/cube/examples/ICMP/Dam_break /work/
+cd /work/Dam_break
+make</code></pre></div>
+  <p><code>make</code> builds the program <code>CUBE_ICMP</code>. The Makefiles find CUBE with <code>pkg-config --cflags --libs bcm</code>. Then run it with 4 MPI processes:</p>
+  <div class="command"><div><span>Inside the container</span><button type="button" class="copy-command">Copy</button></div><pre><code>mpiexec --bind-to none --oversubscribe -n 4 ./CUBE_ICMP | tee run.log</code></pre></div>
+  <div class="expected success"><span>A finished run ends with</span><pre><code> normal end.</code></pre><p>CUBE prints <code>normal end.</code> even when a run blew up. Search <code>run.log</code> for <code>NaN</code>; if it appears, the run failed.</p></div>
+</section>
+
+<section id="post" class="guide-step"><div class="step-heading"><span>3</span><h2>Look at the results</h2></div>
+  <p>Example programs write PLOT3D output into <code>./output/</code>. <code>mpipost</code> turns it into files that ParaView can open:</p>
+  <div class="command"><div><span>Inside the container</span><button type="button" class="copy-command">Copy</button></div><pre><code>mpipost -m 1 -r output -o post -b 20 -e 20 -i 1</code></pre></div>
+  <p>Open the files in <code>post</code> with ParaView’s PLOT3D reader, as on <a href="results.html">See the results</a>. <code>p3dpost</code> is a second post-processing program in the image.</p>
+  <details><summary>mpipost crashes with -mb</summary><p>In this version, the option <code>-mb</code> (merge blocks) crashes <code>mpipost</code> on the ICMP Dam_break output. Leave it out.</p></details>
+</section>
+
+<section id="own" class="guide-step"><div class="step-heading"><span>4</span><h2>Write your own program</h2></div>
+  <p>Copy the example closest to your problem and change it. Each example folder holds its Fortran source (<code>.f90</code>), a <code>Makefile</code> and its input files.</p>
+  <div class="result-files"><dl>
+    <dt>ICNS (incompressible flow)</dt><dd>Boussinesq_2D, Cavity_flow, Sphere, alm_test, geom_motion</dd>
+    <dt>CNS (compressible flow)</dt><dd>Cavity_flow, Heated_cylinder, Heated_sphere, Shock_tube, Time_series_piston, geom_motion, vortex_convection</dd>
+    <dt>ICMP (two fluids)</dt><dd>Box_oscillation, Dam_break</dd>
+    <dt>ICFSI (fluid–structure)</dt><dd>Oscillating_disk</dd>
+    <dt>RTE (radiation and heat)</dt><dd>furnace_test, heatconduction_test_2D</dd>
+  </dl></div>
+  <p>To read the examples on your own computer, download <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-2026-b6d6cf6a/cube-example-programs-2026-b6d6cf6a.zip">cube-example-programs-2026-b6d6cf6a.zip</a> (4.2 MB). It is an exact copy of <code>/opt/cube/examples</code>.</p>
+  <div class="attention"><strong>Known limits.</strong> <code>CNS/Time_series_piston</code> builds, but it needs input files made by its Python helper scripts. These need numpy, pyvista and meshio, which are not in the image, so run the scripts on your own computer. <code>ICNS/Chrono_coupling</code> is not included, because it needs Project Chrono.</div>
+  <div class="terms"><strong>Terms of use.</strong> You may change the example programs and build your own programs with the CUBE library for non-commercial research and teaching. Do not share the CUBE files. The full terms are in <a href="LICENSE-CUBE.txt">LICENSE-CUBE.txt</a>.</div>
+</section>
+<p class="next-link">Back to the <a href="index.html">start page</a></p>
 </main>
 <footer class="guide-footer"><p>CUBE version <code>2026-b6d6cf6a</code>. Workshop attendees: the original workshop guide is <a href="workshop-guide.html">here</a>.</p></footer>
 </div>

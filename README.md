@@ -1,48 +1,59 @@
-# CUBE workshop: setup on your own computer
+# CUBE on your own computer
 
-**[Open the illustrated guide](https://balerahul.github.io/cube-workshop-user-machine-guide/)**
+**[Open the site](https://balerahul.github.io/cube-workshop-user-machine-guide/)**
 
-The guide covers Windows, macOS and Linux. Participants install Docker,
-download a prepared CUBE package (CUBE develop `b6d6cf6a`), edit TOML inputs
-and run the `cube` program with them.
-No compiler or cluster account is needed.
+The site shows how to run CUBE on Windows, macOS and Linux with Docker:
+set up Docker, get CUBE, run the example cases, see the results in ParaView,
+and build your own programs with the CUBE library.
+No CUBE source code, compiler or cluster account is needed.
 
-**[Download the tutorial packages](https://github.com/balerahul/cube-workshop-user-machine-guide/releases/tag/workshop-2026-b6d6cf6a)**
+**[Download CUBE (release cube-2026-b6d6cf6a)](https://github.com/balerahul/cube-workshop-user-machine-guide/releases/tag/cube-2026-b6d6cf6a)**
 
-- `CUBE-laptop-2026-b6d6cf6a-arm64.zip`: Apple Silicon Macs and ARM64 Linux.
-- `CUBE-laptop-2026-b6d6cf6a-intel-amd.zip`: Intel/AMD Windows and Linux, and Intel Macs.
-- The matching `.zip.sha256` files provide download checksums.
+- `cube-2026-b6d6cf6a-arm64.tar.gz`: the CUBE image for Apple Silicon Macs and ARM64 Linux.
+- `cube-2026-b6d6cf6a-amd64.tar.gz`: the CUBE image for Windows, Intel Macs and Intel/AMD Linux.
+- `cube-example-cases-2026-b6d6cf6a.zip`: the cylinder example cases, parameter guides and launchers.
+- `cube-example-programs-2026-b6d6cf6a.zip`: the example programs from the image.
+- The matching `.sha256` files hold the download checksums.
 
-Each package contains a compiled CUBE executable and runtime libraries in a
-Docker image, tutorial inputs and mesh, launchers, reference documents and
-an offline guide. Open `START-HERE.html` after extracting the ZIP.
+Load an image with `docker load -i cube-2026-b6d6cf6a-<arch>.tar.gz`. The image is then called `cube:2026-b6d6cf6a`.
+GridGene and a link to ParaView are on the site's [Downloads](https://balerahul.github.io/cube-workshop-user-machine-guide/downloads.html) page.
+
+CUBE may be used for non-commercial research and teaching only; see [LICENSE-CUBE.txt](LICENSE-CUBE.txt).
 
 The repository contains only the public website and documentation. CUBE's
 implementation source is not included. GitHub's automatic “Source code”
-release links contain the website files; use the named CUBE ZIPs above to
-obtain the tutorial software.
+release links contain the website files; use the named files above to get CUBE.
+
+## For workshop attendees
+
+The CUBE workshop at IIT Madras (28–29 November 2026) used an earlier package:
+the [workshop release](https://github.com/balerahul/cube-workshop-user-machine-guide/releases/tag/workshop-2026-b6d6cf6a)
+and its [original guide](https://balerahul.github.io/cube-workshop-user-machine-guide/workshop-guide.html).
 
 ## Validation status
 
-Apple Silicon runs have been tested directly. The Intel/AMD image passed
-an emulated startup test. Native Windows, Intel Mac and Linux-host pilot
-checks remain pending. See [the validation report](reference/VALIDATION.md)
-and complete the guide's short test before the workshop. The current Linux
-launcher requires local standard Docker Engine, without rootless mode or
-user-namespace remapping.
+The Apple Silicon (arm64) image was tested directly on a Mac. The Intel/AMD
+(amd64) image was tested only in emulation on a Mac. Native Windows, Intel Mac
+and Linux-host checks remain pending. The Linux launcher needs a local standard
+Docker Engine, without rootless mode or user-namespace remapping.
 
-## Edit the guide on GitHub
+## Edit the site on GitHub
 
-1. Open `index.html` in this repository.
+Each page is one HTML file: `index.html` (start page), `setup.html`,
+`get-cube.html`, `run.html`, `drone.html`, `results.html`, `build.html`,
+`downloads.html` and `help.html`. Every page has the same header and menu;
+a change to the menu must be made in all nine files.
+
+1. Open the page's file in this repository.
 2. Click the pencil icon to edit. Change the visible text while preserving
    the surrounding HTML tags.
 3. Click **Commit changes**, enter a short description, and commit to `main`.
 4. Open the **Actions** tab and wait for the Pages deployment to succeed.
-5. Reload the public guide. Changes can take several minutes to appear.
+5. Reload the public site. Changes can take several minutes to appear.
 
-`styles.css` controls appearance. `guide.js` controls platform selection.
-`config.js` points the download buttons to a specific release. Images and
-illustrations are in `assets/`.
+`styles.css` controls appearance. `guide.js` controls the computer selection
+and the commands shown for it. `workshop-guide.html`, `workshop-guide.js` and
+`config.js` are the frozen workshop guide. Images and illustrations are in `assets/`.
 
 ## GitHub Pages settings
 

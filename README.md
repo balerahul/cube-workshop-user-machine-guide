@@ -40,9 +40,9 @@ Docker Engine, without rootless mode or user-namespace remapping.
 ## Edit the site on GitHub
 
 Each page is one HTML file: `index.html` (start page), `setup.html`,
-`get-cube.html`, `run.html`, `drone.html`, `results.html`, `build.html`,
+`get-cube.html`, `run.html`, `results.html`, `build.html`,
 `downloads.html` and `help.html`. Every page has the same header and menu;
-a change to the menu must be made in all nine files.
+a change to the menu must be made in all eight files.
 
 1. Open the page's file in this repository.
 2. Click the pencil icon to edit. Change the visible text while preserving

@@ -20,6 +20,8 @@
   if (!box) return;
   const items = Array.from(document.querySelectorAll('.ds-item'));
   const sections = Array.from(document.querySelectorAll('.ds-section'));
+  const groups = Array.from(document.querySelectorAll('.ds-group'));
+  const visibleIn = el => Array.from(el.querySelectorAll('.ds-item')).some(i => !i.hidden);
 
   function unmark(item) {
     Array.from(item.querySelectorAll('mark')).forEach(m => {
@@ -64,9 +66,9 @@
         mark(item, ws);
       }
     });
-    sections.forEach(sec => {
-      sec.hidden = ws.length > 0 && !Array.from(sec.querySelectorAll('.ds-item')).some(i => !i.hidden);
-    });
+    groups.forEach(g => { g.hidden = ws.length > 0 && !visibleIn(g); });
+    sections.forEach(sec => { sec.hidden = ws.length > 0 && !visibleIn(sec); });
+    if (document.body) document.body.classList.toggle('ds-searching', ws.length > 0);
     if (count) {
       count.textContent = !ws.length ? '' : n === 0 ? 'No setting matches. Try fewer or other words.'
         : n === 1 ? '1 match' : n + ' matches';

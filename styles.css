@@ -60,4 +60,5 @@ main{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
 .ds-list{padding-left:1.2em}
 .ds-section pre{overflow-x:auto}
 mark{background:#fff1a6;color:inherit;padding:0 1px}
+.ds-searching .ds-section>pre{display:none}
 @media(max-width:700px){.ds-row{grid-template-columns:minmax(0,1fr)}.ds-toc{columns:1}}

@@ -31,3 +31,33 @@ main{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
 @media(max-width:780px){.site-nav{padding:8px 14px;top:0;position:static}.page-wrap{padding:22px 20px 60px}}
 @media print{.site-nav,.os-switch{display:none!important}.page-wrap{padding:0}}
 @media(max-width:1080px){.site-nav{position:static}}
+/* Documentation (2026-12) */
+.box-soon{background:#fafbfc;border-style:dashed}
+.box-soon strong{color:var(--muted)}
+.ds-head{margin:6px 0 18px}
+.ds-head .ds-sub{color:var(--muted);margin:0}
+.ds-tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0}
+.ds-switch a,.ds-switch span{display:inline-block;padding:4px 12px;border:1px solid var(--line);border-radius:6px;margin-right:6px;text-decoration:none}
+.ds-switch [aria-current]{background:var(--pale);border-color:var(--blue);font-weight:600}
+.ds-switch .ds-coming{color:var(--muted);border-style:dashed}
+.ds-search{position:sticky;top:0;z-index:5;background:#fff;padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
+.ds-search label{font-weight:600;margin-right:8px}
+.ds-search input{font:inherit;font-size:1rem;padding:6px 10px;width:min(30em,100%);border:1px solid #9fb3c2;border-radius:6px}
+.ds-search #ds-count{display:block;color:var(--muted);font-size:.9rem;min-height:1.4em}
+.ds-toc{font-size:.92rem;columns:2;column-gap:28px;margin:10px 0 22px}
+.ds-toc a{display:block}
+.ds-section h2{margin-top:1.8em}
+.ds-section h3{margin:1.4em 0 .3em;font-size:1.05rem}
+.ds-real{font-size:.85rem;color:var(--muted);margin:.2em 0 .6em;overflow-wrap:anywhere}
+.ds-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr) minmax(0,2.8fr);gap:4px 18px;padding:10px 0;border-top:1px solid var(--line);font-size:.95rem}
+.ds-key code{font-weight:600;overflow-wrap:anywhere}
+.ds-pname{display:block;font-size:.75rem;color:var(--muted);font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.ds-type{color:var(--muted);overflow-wrap:anywhere}
+.ds-text ul,.ds-text ol{margin:.3em 0;padding-left:1.2em}
+.ds-text p{margin:0}
+.ds-opt,.ds-desc .ds-para{margin:.5em 0;padding-left:12px;border-left:3px solid var(--pale)}
+.ds-term{font-weight:600}
+.ds-list{padding-left:1.2em}
+.ds-section pre{overflow-x:auto}
+mark{background:#fff1a6;color:inherit;padding:0 1px}
+@media(max-width:700px){.ds-row{grid-template-columns:minmax(0,1fr)}.ds-toc{columns:1}}

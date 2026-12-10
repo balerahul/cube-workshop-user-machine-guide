@@ -40,9 +40,14 @@ Docker Engine, without rootless mode or user-namespace remapping.
 ## Edit the site on GitHub
 
 Each page is one HTML file: `index.html` (start page), `setup.html`,
-`get-cube.html`, `run.html`, `results.html`, `build.html`,
+`get-cube.html`, `run.html`, `results.html`, `build.html`, `docs.html`,
 `downloads.html` and `help.html`. Every page has the same header and menu;
-a change to the menu must be made in all eight files.
+a change to the menu must be made in all nine files.
+
+`param-icns.html` (and later `param-cns.html`) and the PDFs in `docs/` are
+made by `param-guides/web/build_web.py` from the LaTeX guides, with the
+header and menu of `help.html`. Do not edit them by hand: change the guide,
+rebuild its PDF, then run the build command again.
 
 1. Open the page's file in this repository.
 2. Click the pencil icon to edit. Change the visible text while preserving

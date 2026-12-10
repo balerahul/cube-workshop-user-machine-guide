@@ -40,7 +40,7 @@ main{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
 .ds-switch a,.ds-switch span{display:inline-block;padding:4px 12px;border:1px solid var(--line);border-radius:6px;margin-right:6px;text-decoration:none}
 .ds-switch [aria-current]{background:var(--pale);border-color:var(--blue);font-weight:600}
 .ds-switch .ds-coming{color:var(--muted);border-style:dashed}
-.ds-search{position:sticky;top:0;z-index:5;background:#fff;padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
+.ds-search{background:#fff;padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
 .ds-search label{font-weight:600;margin-right:8px}
 .ds-search input{font:inherit;font-size:1rem;padding:6px 10px;width:min(30em,100%);border:1px solid #9fb3c2;border-radius:6px}
 .ds-search #ds-count{display:block;color:var(--muted);font-size:.9rem;min-height:1.4em}

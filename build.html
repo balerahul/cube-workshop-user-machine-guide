@@ -9,7 +9,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="preview-notice" id="preview-notice" hidden>Local preview of the CUBE site.</div>
 <header class="site-header"><a href="index.html" class="brand"><svg width="34" height="38" viewBox="0 0 34 38" aria-hidden="true"><path d="M17 2 32 10v18l-15 8L2 28V10Z" fill="#e9f3fa" stroke="#155e9b" stroke-width="2"/><path d="m2 10 15 8 15-8M17 18v18" fill="none" stroke="#155e9b" stroke-width="2"/></svg><span>CUBE <small>On your own computer · 2026</small></span></a><a class="header-help" href="help.html">Help</a></header>
-<nav class="site-nav" aria-label="Pages"><a href="index.html">Home</a><a href="setup.html">Set up Docker</a><a href="get-cube.html">Get CUBE</a><a href="run.html">Run a case</a><a href="results.html">See results</a><a href="build.html" aria-current="page">Build a program</a><a href="docs.html">Documentation</a><a href="downloads.html">Downloads</a><a href="help.html">Help</a></nav>
+<nav class="site-nav" aria-label="Pages"><a href="index.html">Home</a><a href="setup.html">Set up Docker</a><a href="get-cube.html">Get CUBE</a><a href="run.html">Run a case</a><a href="results.html">See results</a><a href="build.html" aria-current="page">Build a program</a><a href="docs.html">Documentation</a><a href="downloads.html">Downloads</a><a href="help.html">Help</a><a href="contact.html">Contact</a></nav>
 <div class="page-wrap">
 <details class="os-switch"><summary>Your computer: <strong data-computer-label>Mac with Apple Silicon</strong> <span class="os-change">(change)</span></summary>
 <p class="pick-first" data-no-choice hidden>Pick your computer, so that this site shows the right steps and commands.</p>
@@ -18,15 +18,28 @@
 <main id="main">
 <h1>Build your own program</h1>
 <p class="lead">The CUBE image also holds the CUBE library and a Fortran compiler. You can build the example programs, change them, and write your own program in the same way. You build and run everything inside the image.</p>
-<p>Do <a href="get-cube.html">Get CUBE</a> first. These programs need no example cases ZIP.</p>
+<p>Do <a href="get-cube.html">Get CUBE</a> first. There are two groups of example programs:</p>
+<dl class="result-files">
+  <dt>ICNS and CNS</dt><dd>They are in the example cases ZIP. Each case has a program that does the same run as its input file.</dd>
+  <dt>ICMP, ICFSI and RTE</dt><dd>They are inside the image. They are <strong>under testing and development</strong>: they build and run, but nobody has checked yet that their results are right. Use them to learn how a program calls CUBE, not for results.</dd>
+</dl>
 
 <section id="shell" class="guide-step"><div class="step-heading"><span>1</span><h2>Open a shell inside the image</h2></div>
-  <p>Open a command window in a folder for your work, for example the <code>cube-cases</code> folder from Get CUBE. Then run:</p>
-  <div class="command"><div><span data-shell-label>Mac Terminal</span><button type="button" class="copy-command">Copy</button></div><pre><code data-command="shell">docker run --rm -it --init --shm-size=2g -v &quot;$PWD:/work&quot; --entrypoint bash cube:2026-b6d6cf6a</code></pre></div>
+  <p>Open a command window in the <code>cube-cases</code> folder from Get CUBE. Then run:</p>
+  <div class="command"><div><span data-shell-label>Mac Terminal</span><button type="button" class="copy-command">Copy</button></div><pre><code data-command="shell">docker run --rm -it --init --shm-size=2g -v &quot;$PWD:/work&quot; --entrypoint bash cube:v0.14.0</code></pre></div>
   <p>The prompt ends with <code>/work$</code>. <code>/work</code> is the folder in which you started the command, so files that you save there stay on your computer.</p>
 </section>
 
-<section id="example" class="guide-step"><div class="step-heading"><span>2</span><h2>Build and run an example</h2></div>
+<section id="cases" class="guide-step"><div class="step-heading"><span>2</span><h2>Build and run a case as a program</h2></div>
+  <p>Each case folder holds <code>program_icns.f90</code>, <code>program_cns.f90</code> or both, and a <code>Makefile</code>. This example is the cavity:</p>
+  <div class="command"><div><span>Inside the container</span><button type="button" class="copy-command">Copy</button></div><pre><code>cd /work/cavity
+make CUBE_ICNS
+mpiexec --bind-to none --oversubscribe -n 4 ./CUBE_ICNS | tee run.log</code></pre></div>
+  <p>For the compressible solver, write <code>CUBE_CNS</code> in place of <code>CUBE_ICNS</code>. We ran every program and its input file for ten steps, and both wrote the same files. The cases are described on <a href="run.html#more">Run a case</a>.</p>
+  <p>The settings in the program have the same values as in the <code>.toml</code> file. Change one, run <code>make CUBE_ICNS</code> again, and start the program again.</p>
+</section>
+
+<section id="example" class="guide-step"><div class="step-heading"><span>3</span><h2>Build and run an example from the image</h2></div>
   <p>The examples in <code>/opt/cube/examples</code> are read only. Copy one into <code>/work</code> first. This example is a dam break (ICMP, two fluids):</p>
   <div class="command"><div><span>Inside the container</span><button type="button" class="copy-command">Copy</button></div><pre><code>cp -r /opt/cube/examples/ICMP/Dam_break /work/
 cd /work/Dam_break
@@ -36,29 +49,27 @@ make</code></pre></div>
   <div class="expected success"><span>A finished run ends with</span><pre><code> normal end.</code></pre><p>CUBE prints <code>normal end.</code> even when a run blew up. Search <code>run.log</code> for <code>NaN</code>; if it appears, the run failed.</p></div>
 </section>
 
-<section id="post" class="guide-step"><div class="step-heading"><span>3</span><h2>Look at the results</h2></div>
-  <p>Example programs write PLOT3D output into <code>./output/</code>. <code>mpipost</code> turns it into files that ParaView can open:</p>
+<section id="post" class="guide-step"><div class="step-heading"><span>4</span><h2>Look at the results</h2></div>
+  <p>The ICNS and CNS programs write the same files as the input files do, so use <a href="results.html">See the results</a> for them. The examples from the image write PLOT3D output into <code>./output/</code>. <code>mpipost</code> turns it into files that ParaView can open:</p>
   <div class="command"><div><span>Inside the container</span><button type="button" class="copy-command">Copy</button></div><pre><code>mpipost -m 1 -r output -o post -b 20 -e 20 -i 1</code></pre></div>
   <p>For Dam_break, this writes <code>post/mesh.xyz</code> and <code>post/field_0000000020.q</code>. Open them with ParaView’s PLOT3D reader, as on <a href="results.html">See the results</a>: choose <code>mesh.xyz</code> first, then the <code>.q</code> file as the Q file. <code>p3dpost</code> is a second post-processing program in the image.</p>
   <details><summary>mpipost crashes with -mb</summary><p>In this version, the option <code>-mb</code> (merge blocks) crashes <code>mpipost</code> on the ICMP Dam_break output. Leave it out.</p></details>
 </section>
 
-<section id="own" class="guide-step"><div class="step-heading"><span>4</span><h2>Write your own program</h2></div>
+<section id="own" class="guide-step"><div class="step-heading"><span>5</span><h2>Write your own program</h2></div>
   <p>Copy the example closest to your problem and change it. Each example folder holds its Fortran source (<code>.f90</code>), a <code>Makefile</code> and its input files.</p>
   <div class="result-files"><dl>
-    <dt>ICNS (incompressible flow)</dt><dd>Boussinesq_2D, Cavity_flow, Sphere, alm_test, geom_motion</dd>
-    <dt>CNS (compressible flow)</dt><dd>Cavity_flow, Heated_cylinder, Heated_sphere, Shock_tube, Time_series_piston, geom_motion, vortex_convection</dd>
+    <dt>ICNS and CNS (one fluid)</dt><dd>cases, moving_cylinder, cavity, rotor, heated_cylinder: in the example cases ZIP</dd>
     <dt>ICMP (two fluids)</dt><dd>Box_oscillation, Dam_break</dd>
     <dt>ICFSI (fluid–structure)</dt><dd>Oscillating_disk</dd>
-    <dt>RTE (radiation and heat)</dt><dd>furnace_test, heatconduction_test_2D</dd>
+    <dt>RTE (radiation and heat)</dt><dd>furnace_test</dd>
   </dl></div>
-  <p>To read the examples on your own computer, download <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-2026-b6d6cf6a/cube-example-programs-2026-b6d6cf6a.zip">cube-example-programs-2026-b6d6cf6a.zip</a> (4.2 MB). It is an exact copy of <code>/opt/cube/examples</code>.</p>
-  <div class="attention"><strong>Known limits.</strong> <code>CNS/Time_series_piston</code> builds, but it needs input files made by its Python helper scripts. These need numpy, pyvista and meshio, which are not in the image, so run the scripts on your own computer. <code>ICNS/Chrono_coupling</code> is not included, because it needs Project Chrono.</div>
-  <div class="terms"><strong>Terms of use.</strong> You may change the example programs and build your own programs with the CUBE library for non-commercial research and teaching. Do not share the CUBE files. The full terms are in <a href="LICENSE-CUBE.txt">LICENSE-CUBE.txt</a>.</div>
+  <p>To read the ICMP, ICFSI and RTE examples on your own computer, download <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-v0.14.0/cube-example-programs-v0.14.0.zip">cube-example-programs-v0.14.0.zip</a> (24 KB). It is an exact copy of <code>/opt/cube/examples</code>.</p>
+  <div class="terms"><strong>Terms of use.</strong> You may change the example programs and build your own programs with the CUBE library for non-commercial research and teaching. Do not share the CUBE files. The full terms are in <a href="LICENSE-CUBE.txt">LICENSE-CUBE.txt</a>. For any other use, <a href="contact.html">ask us</a>.</div>
 </section>
 <p class="next-link">Back to the <a href="index.html">start page</a></p>
 </main>
-<footer class="guide-footer"><p>CUBE version <code>2026-b6d6cf6a</code>. Workshop attendees: the original workshop guide is <a href="workshop-guide.html">here</a>.</p></footer>
+<footer class="guide-footer"><p>CUBE version <code>v0.14.0</code>. Workshop attendees: the original workshop guide is <a href="workshop-guide.html">here</a>.</p></footer>
 </div>
 <div id="copy-status" class="sr-only" role="status" aria-live="polite"></div>
 </body>

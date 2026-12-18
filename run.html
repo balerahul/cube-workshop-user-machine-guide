@@ -9,7 +9,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="preview-notice" id="preview-notice" hidden>Local preview of the CUBE site.</div>
 <header class="site-header"><a href="index.html" class="brand"><svg width="34" height="38" viewBox="0 0 34 38" aria-hidden="true"><path d="M17 2 32 10v18l-15 8L2 28V10Z" fill="#e9f3fa" stroke="#155e9b" stroke-width="2"/><path d="m2 10 15 8 15-8M17 18v18" fill="none" stroke="#155e9b" stroke-width="2"/></svg><span>CUBE <small>On your own computer · 2026</small></span></a><a class="header-help" href="help.html">Help</a></header>
-<nav class="site-nav" aria-label="Pages"><a href="index.html">Home</a><a href="setup.html">Set up Docker</a><a href="get-cube.html">Get CUBE</a><a href="run.html" aria-current="page">Run a case</a><a href="results.html">See results</a><a href="build.html">Build a program</a><a href="docs.html">Documentation</a><a href="downloads.html">Downloads</a><a href="help.html">Help</a></nav>
+<nav class="site-nav" aria-label="Pages"><a href="index.html">Home</a><a href="setup.html">Set up Docker</a><a href="get-cube.html">Get CUBE</a><a href="run.html" aria-current="page">Run a case</a><a href="results.html">See results</a><a href="build.html">Build a program</a><a href="docs.html">Documentation</a><a href="downloads.html">Downloads</a><a href="help.html">Help</a><a href="contact.html">Contact</a></nav>
 <div class="page-wrap">
 <details class="os-switch"><summary>Your computer: <strong data-computer-label>Mac with Apple Silicon</strong> <span class="os-change">(change)</span></summary>
 <p class="pick-first" data-no-choice hidden>Pick your computer, so that this site shows the right steps and commands.</p>
@@ -17,12 +17,12 @@
 </details>
 <main id="main">
 <h1>Run a case</h1>
-<p class="lead">This page runs the cylinder examples by hand and changes one input. Do <a href="get-cube.html">Get CUBE</a> first, so that the short test has passed.</p>
+<p class="lead">This page runs the cylinder examples by hand, changes one input, makes the cylinder move, and then shows the other cases. Do <a href="get-cube.html">Get CUBE</a> first, so that the short test has passed.</p>
 <section id="simulate" class="guide-step"><div class="step-heading"><span>1</span><h2>Run CUBE yourself</h2></div>
   <p>CUBE needs two things: the program, called <code>cube</code>, and a <strong>parameter file</strong> ending in <code>.toml</code>. The parameter file holds every setting of the simulation. You will now start CUBE by hand, in the same way as on a cluster.</p>
   <h3>Open a shell inside the container</h3>
   <p>Open a command window in the <code>cube-cases</code> folder, as on <a href="get-cube.html#cases">Get CUBE</a>, and run this command:</p>
-  <div class="command"><div><span data-shell-label>Mac Terminal</span><button type="button" class="copy-command">Copy</button></div><pre><code data-command="shell">docker run --rm -it --init --shm-size=2g -v &quot;$PWD:/work&quot; --entrypoint bash cube:2026-b6d6cf6a</code></pre></div>
+  <div class="command"><div><span data-shell-label>Mac Terminal</span><button type="button" class="copy-command">Copy</button></div><pre><code data-command="shell">docker run --rm -it --init --shm-size=2g -v &quot;$PWD:/work&quot; --entrypoint bash cube:v0.14.0</code></pre></div>
   <p>If Docker reports <code>No such image</code>, follow <a href="help.html#no-such-image">this fix</a>.</p>
   <p>The prompt changes to something like <code>ubuntu@3f2a…:/work$</code>. The name before <code>@</code> may differ on your computer, which is normal. You are now inside the container, and <strong><code>/work</code> is your <code>cube-cases</code> folder</strong>. Files that you save there stay on your computer after you leave the container.</p>
   <h3>Make a folder for this run</h3>
@@ -65,16 +65,48 @@ T_end = 0.005</code></pre></div></div>
   <p>This runs 100 steps instead of 1,000. Its final flow and force will differ from the full example, which is expected. The original file in <code>cases</code> stays unchanged.</p>
   <p>Keep output folder names such as <code>./output_icns/</code> in their original form. For CNS, retain the positive <code>density</code> entry under <code>[initial_condition]</code>.</p>
   <h3 id="parameter-guides">Parameter guides</h3>
-  <p>The <a href="docs.html">Documentation</a> pages have a parameter reference for ICNS that you can search.</p>
-  <p>Every key in the <code>.toml</code> files is explained in three PDF guides for CUBE <code>b6d6cf6a</code>. Each row lists one key, its options and its default value.</p>
-  <div class="result-files" style="margin-bottom:1.15em"><dl><dt><a href="reference/cube_params_common.pdf" target="_blank" rel="noopener">cube_params_common.pdf</a></dt><dd>Keys used by both solvers, such as the mesh, the time step, the fluid and the output (9 pages).</dd><dt><a href="reference/cube_params_icns.pdf" target="_blank" rel="noopener">cube_params_icns.pdf</a></dt><dd>Keys read only by the ICNS solver (5 pages).</dd><dt><a href="reference/cube_params_cns.pdf" target="_blank" rel="noopener">cube_params_cns.pdf</a></dt><dd>Keys read only by the CNS solver (4 pages).</dd></dl></div>
-  <p>The same three files are in the <code>reference</code> folder inside your <code>cube-cases</code> folder.</p>
+  <p>Two pages that you can search explain the settings for the <code>.toml</code> files, also the ones that these cases do not use: one for <a href="param-icns.html">ICNS</a> and one for <a href="param-cns.html">CNS</a>. Each row gives one setting, its default value and what it does. You can also <a href="docs.html">download them as PDFs</a>.</p>
   <div class="checkpoint"><strong>You have changed a case when:</strong> the <code>icns2</code> run stops at step 100 and prints <code>normal end.</code></div>
+</section>
+
+<section id="move" class="guide-step"><div class="step-heading"><span>3</span><h2>Make the cylinder move</h2></div>
+  <p>The folder <code>moving_cylinder</code> holds the same case, but here the cylinder slides sideways at 2 m/s. The small file <code>motion.xml</code> says how it moves, and you can change it. The wind does not push the cylinder.</p>
+  <p>Make a run folder and start the run:</p>
+  <div class="command"><div><span>Inside the container</span><button type="button" class="copy-command">Copy</button></div><pre><code>cd /work
+mkdir -p my_runs
+cp -r moving_cylinder my_runs/move1
+cd my_runs/move1
+mpiexec --bind-to none --oversubscribe -n 2 cube -p input_icns.toml | tee run.log</code></pre></div>
+  <p>This run took about 7 minutes in our test. For a first look, make it shorter: change <code>T_end</code> as in step 2.</p>
+  <h3>Change the motion</h3>
+  <p>Open <code>motion.xml</code> in the same way as the input file in step 2. It holds one line. Replace that line with one of these:</p>
+  <div class="command"><div><span>Spin: the surface moves as fast as the wind</span><button type="button" class="copy-command">Copy</button></div><pre><code>&lt;kinematic_node name="cylinder" obj_id="1" position="0.25, 0, 0" angvel="0, 0, 688"/&gt;</code></pre></div>
+  <div class="command"><div><span>Shake: the speeds come from the file shake.txt</span><button type="button" class="copy-command">Copy</button></div><pre><code>&lt;kinematic_node name="cylinder" obj_id="1" position="0.25, 0, 0" velocity="shake.txt"/&gt;</code></pre></div>
+  <p>Then try your own numbers. <code>velocity</code> is in m/s, and <code>angvel</code> is in radians per second. Keep the cylinder away from the walls of the box, and keep it slow enough that it crosses less than one cell (6.25 mm) in one time step. The section “Moving bodies” in the <a href="param-icns.html">ICNS guide</a> explains every part of the line.</p>
+  <div class="checkpoint"><strong>It works when:</strong> the log ends with <code>normal end.</code>, it has no <code>NaN</code>, and the files <code>IB_001_….stl</code> in <code>output_icns</code> show the cylinder in a new place each time.</div>
+</section>
+
+<section id="more" class="guide-step"><div class="step-heading"><span>4</span><h2>Run the other cases</h2></div>
+  <p>The <code>cube-cases</code> folder holds three more cases. Each one has a <code>README.md</code>, which says what happens in the case and how to check the result.</p>
+  <dl class="result-files">
+    <dt><code>cavity</code></dt><dd>A sliding lid drags the air in a box round. It has an ICNS and a CNS version. We compared both with a published table: the largest difference is 0.004 of the lid speed for ICNS and 0.05 for CNS. With 4 processes the runs took about 8 and 11 minutes in our test.</dd>
+    <dt><code>rotor</code></dt><dd>A small rotor with two blades spins in still air (ICNS). It is <strong>under testing and development</strong>: use it to learn the settings, not for results. With 4 processes it took about 1 minute.</dd>
+    <dt><code>heated_cylinder</code></dt><dd>Wind blows past a hot cylinder (CNS). It is <strong>under testing and development</strong>: the drag and the swings of the wake are within 3 % of published values, but the lift is 28 % and the heat is 14 % too low, and we do not know the cause yet. With 4 processes the full run should take about one hour.</dd>
+  </dl>
+  <p>Run them in the same way as the moving cylinder: copy the folder, then start CUBE. For example, the cavity with 4 processes:</p>
+  <div class="command"><div><span>Inside the container</span><button type="button" class="copy-command">Copy</button></div><pre><code>cd /work
+mkdir -p my_runs
+cp -r cavity my_runs/cavity1
+cd my_runs/cavity1
+mpiexec --bind-to none --oversubscribe -n 4 cube -p input_icns.toml | tee run.log</code></pre></div>
+  <p>When the run has finished, compare it with the published table:</p>
+  <div class="command"><div><span>Inside the container</span><button type="button" class="copy-command">Copy</button></div><pre><code>python3 check_cavity.py output_icns</code></pre></div>
+  <p>Each case also has a Fortran program that does the same run. <a href="build.html#cases">Build your own program</a> shows how to build it.</p>
 </section>
 
 <p class="next-link">Next: <a href="results.html">See the results</a></p>
 </main>
-<footer class="guide-footer"><p>CUBE version <code>2026-b6d6cf6a</code>. Workshop attendees: the original workshop guide is <a href="workshop-guide.html">here</a>.</p></footer>
+<footer class="guide-footer"><p>CUBE version <code>v0.14.0</code>. Workshop attendees: the original workshop guide is <a href="workshop-guide.html">here</a>.</p></footer>
 </div>
 <div id="copy-status" class="sr-only" role="status" aria-live="polite"></div>
 </body>

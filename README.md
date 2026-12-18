@@ -7,15 +7,15 @@ set up Docker, get CUBE, run the example cases, see the results in ParaView,
 and build your own programs with the CUBE library.
 No CUBE source code, compiler or cluster account is needed.
 
-**[Download CUBE (release cube-2026-b6d6cf6a)](https://github.com/balerahul/cube-workshop-user-machine-guide/releases/tag/cube-2026-b6d6cf6a)**
+**[Download CUBE (release cube-v0.14.0)](https://github.com/balerahul/cube-workshop-user-machine-guide/releases/tag/cube-v0.14.0)**
 
-- `cube-2026-b6d6cf6a-arm64.tar.gz`: the CUBE image for Apple Silicon Macs and ARM64 Linux.
-- `cube-2026-b6d6cf6a-amd64.tar.gz`: the CUBE image for Windows, Intel Macs and Intel/AMD Linux.
-- `cube-example-cases-2026-b6d6cf6a.zip`: the cylinder example cases, parameter guides and launchers.
-- `cube-example-programs-2026-b6d6cf6a.zip`: the example programs from the image.
+- `cube-v0.14.0-arm64.tar.gz`: the CUBE image for Apple Silicon Macs and ARM64 Linux.
+- `cube-v0.14.0-amd64.tar.gz`: the CUBE image for Windows, Intel Macs and Intel/AMD Linux.
+- `cube-example-cases-v0.14.0.zip`: five cases (input files and Fortran programs), parameter guides and launchers.
+- `cube-example-programs-v0.14.0.zip`: the ICMP, ICFSI and RTE programs from the image (under testing and development).
 - The matching `.sha256` files hold the download checksums.
 
-Load an image with `docker load -i cube-2026-b6d6cf6a-<arch>.tar.gz`. The image is then called `cube:2026-b6d6cf6a`.
+Load an image with `docker load -i cube-v0.14.0-<arch>.tar.gz`. The image is then called `cube:v0.14.0`.
 GridGene and a link to ParaView are on the site's [Downloads](https://balerahul.github.io/cube-workshop-user-machine-guide/downloads.html) page.
 
 CUBE may be used for non-commercial research and teaching only; see [LICENSE-CUBE.txt](LICENSE-CUBE.txt).
@@ -41,11 +41,12 @@ Docker Engine, without rootless mode or user-namespace remapping.
 
 Each page is one HTML file: `index.html` (start page), `setup.html`,
 `get-cube.html`, `run.html`, `results.html`, `build.html`, `docs.html`,
-`downloads.html` and `help.html`. Every page has the same header and menu;
-a change to the menu must be made in all nine files.
+`downloads.html`, `help.html` and `contact.html`. Every page has the same
+header and menu; a change to the menu must be made in all ten files, and then
+the parameter pages must be built again (see below).
 
-`param-icns.html` (and later `param-cns.html`) and the PDFs in `docs/` are
-made by `param-guides/web/build_web.py` from the LaTeX guides, with the
+`param-icns.html`, `param-cns.html` and the PDFs in `docs/` are made by
+`param-guides/web/build_web.py` from the LaTeX guides in `param-guides/public/`, with the
 header and menu of `help.html`. Do not edit them by hand: change the guide,
 rebuild its PDF, then run the build command again.
 

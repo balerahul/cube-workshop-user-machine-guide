@@ -9,7 +9,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="preview-notice" id="preview-notice" hidden>Local preview of the CUBE site.</div>
 <header class="site-header"><a href="index.html" class="brand"><svg width="34" height="38" viewBox="0 0 34 38" aria-hidden="true"><path d="M17 2 32 10v18l-15 8L2 28V10Z" fill="#e9f3fa" stroke="#155e9b" stroke-width="2"/><path d="m2 10 15 8 15-8M17 18v18" fill="none" stroke="#155e9b" stroke-width="2"/></svg><span>CUBE <small>On your own computer · 2026</small></span></a><a class="header-help" href="help.html">Help</a></header>
-<nav class="site-nav" aria-label="Pages"><a href="index.html">Home</a><a href="setup.html">Set up Docker</a><a href="get-cube.html" aria-current="page">Get CUBE</a><a href="run.html">Run a case</a><a href="results.html">See results</a><a href="build.html">Build a program</a><a href="docs.html">Documentation</a><a href="downloads.html">Downloads</a><a href="help.html">Help</a></nav>
+<nav class="site-nav" aria-label="Pages"><a href="index.html">Home</a><a href="setup.html">Set up Docker</a><a href="get-cube.html" aria-current="page">Get CUBE</a><a href="run.html">Run a case</a><a href="results.html">See results</a><a href="build.html">Build a program</a><a href="docs.html">Documentation</a><a href="downloads.html">Downloads</a><a href="help.html">Help</a><a href="contact.html">Contact</a></nav>
 <div class="page-wrap">
 <details class="os-switch"><summary>Your computer: <strong data-computer-label>Mac with Apple Silicon</strong> <span class="os-change">(change)</span></summary>
 <p class="pick-first" data-no-choice hidden>Pick your computer, so that this site shows the right steps and commands.</p>
@@ -25,24 +25,24 @@
   <h3>Way A: download it with Docker</h3>
   <p class="attention" data-needs-public-note><strong>Available soon.</strong> This way does not work yet. Use way B for now.</p>
   <p>Open a command window (as in <a href="setup.html#check">Set up Docker, section 3</a>) and run these two commands. The first one downloads about 200 to 300 MB. The second one gives the image its short name.</p>
-  <div class="command" data-needs-public><div><span data-shell-label>Mac Terminal</span><button type="button" class="copy-command">Copy</button></div><pre><code>docker pull ghcr.io/balerahul/cube:2026-b6d6cf6a</code></pre></div>
-  <div class="command"><div><span data-shell-label>Mac Terminal</span><button type="button" class="copy-command">Copy</button></div><pre><code>docker tag ghcr.io/balerahul/cube:2026-b6d6cf6a cube:2026-b6d6cf6a</code></pre></div>
+  <div class="command" data-needs-public><div><span data-shell-label>Mac Terminal</span><button type="button" class="copy-command">Copy</button></div><pre><code>docker pull ghcr.io/balerahul/cube:v0.14.0</code></pre></div>
+  <div class="command"><div><span data-shell-label>Mac Terminal</span><button type="button" class="copy-command">Copy</button></div><pre><code>docker tag ghcr.io/balerahul/cube:v0.14.0 cube:v0.14.0</code></pre></div>
   <h3>Way B: download the image file</h3>
-  <p data-arch="arm64">Download <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-2026-b6d6cf6a/cube-2026-b6d6cf6a-arm64.tar.gz">cube-2026-b6d6cf6a-arm64.tar.gz</a> (204 MB). This file is for Apple Silicon Macs and ARM64 Linux.</p>
-  <p data-arch="amd64" hidden>Download <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-2026-b6d6cf6a/cube-2026-b6d6cf6a-amd64.tar.gz">cube-2026-b6d6cf6a-amd64.tar.gz</a> (293 MB). This file is for Windows, Intel Macs and Intel/AMD Linux.</p>
+  <p data-arch="arm64">Download <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-v0.14.0/cube-v0.14.0-arm64.tar.gz">cube-v0.14.0-arm64.tar.gz</a> (200 MB). This file is for Apple Silicon Macs and ARM64 Linux.</p>
+  <p data-arch="amd64" hidden>Download <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-v0.14.0/cube-v0.14.0-amd64.tar.gz">cube-v0.14.0-amd64.tar.gz</a> (288 MB). This file is for Windows, Intel Macs and Intel/AMD Linux.</p>
   <p>Leave the file packed. Open a command window in your Downloads folder:</p>
   <div class="command" data-platform="mac-arm mac-intel linux"><div><span data-shell-label>Mac Terminal</span><button type="button" class="copy-command">Copy</button></div><pre><code>cd ~/Downloads</code></pre></div>
   <div class="command" data-platform="windows" hidden><div><span>Windows PowerShell</span><button type="button" class="copy-command">Copy</button></div><pre><code>cd $HOME\Downloads</code></pre></div>
   <p>Then load the image into Docker. This can take a few minutes.</p>
-  <div class="command" data-arch="arm64"><div><span data-shell-label>Mac Terminal</span><button type="button" class="copy-command">Copy</button></div><pre><code>docker load -i cube-2026-b6d6cf6a-arm64.tar.gz</code></pre></div>
-  <div class="command" data-arch="amd64" hidden><div><span data-shell-label>Mac Terminal</span><button type="button" class="copy-command">Copy</button></div><pre><code>docker load -i cube-2026-b6d6cf6a-amd64.tar.gz</code></pre></div>
-  <div class="expected"><span>Expected last line</span><pre><code>Loaded image: cube:2026-b6d6cf6a</code></pre></div>
+  <div class="command" data-arch="arm64"><div><span data-shell-label>Mac Terminal</span><button type="button" class="copy-command">Copy</button></div><pre><code>docker load -i cube-v0.14.0-arm64.tar.gz</code></pre></div>
+  <div class="command" data-arch="amd64" hidden><div><span data-shell-label>Mac Terminal</span><button type="button" class="copy-command">Copy</button></div><pre><code>docker load -i cube-v0.14.0-amd64.tar.gz</code></pre></div>
+  <div class="expected"><span>Expected last line</span><pre><code>Loaded image: cube:v0.14.0</code></pre></div>
   <p>Each file has a checksum file next to it on the <a href="downloads.html">Downloads</a> page, if you want to check the download.</p>
-  <div class="checkpoint"><strong>Check before continuing:</strong> the command <code>docker images</code> lists <code>cube</code> with the tag <code>2026-b6d6cf6a</code>. If not, see <a href="help.html#no-such-image">Help</a>.</div>
+  <div class="checkpoint"><strong>Check before continuing:</strong> the command <code>docker images</code> lists <code>cube</code> with the tag <code>v0.14.0</code>. If not, see <a href="help.html#no-such-image">Help</a>.</div>
 </section>
 
 <section id="cases" class="guide-step"><div class="step-heading"><span>2</span><h2>Get the example cases</h2></div>
-  <p>Download <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-2026-b6d6cf6a/cube-example-cases-2026-b6d6cf6a.zip">cube-example-cases-2026-b6d6cf6a.zip</a> (0.6 MB). It holds the cylinder cases, their mesh, the parameter guides and two launchers. The same ZIP works on every computer.</p>
+  <p>Download <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-v0.14.0/cube-example-cases-v0.14.0.zip">cube-example-cases-v0.14.0.zip</a> (0.7 MB). It holds five cases (a still cylinder, a moving cylinder, a cavity, a rotor and a heated cylinder), the parameter guides and two launchers. Each case has an input file and a Fortran program that does the same run. The same ZIP works on every computer.</p>
   <div data-platform="mac-arm mac-intel"><ol><li>Open <strong>Finder → Downloads</strong>.</li><li>Double-click the ZIP. Safari may already have extracted it.</li><li>Open the folder <strong>cube-cases</strong>. If there is an outer folder with the ZIP’s name, open that first.</li></ol></div>
   <div data-platform="windows" hidden><ol><li>Open <strong>File Explorer → Downloads</strong>.</li><li>Right-click the ZIP and choose <strong>Extract All…</strong>, then <strong>Extract</strong>.</li><li>Open the extracted folders until you see <strong>run.ps1</strong> and <strong>cases</strong> together. That folder is <strong>cube-cases</strong>.</li></ol><div class="attention">Use the extracted folder, not the preview of the ZIP’s contents.</div></div>
   <div data-platform="linux" hidden><ol><li>Open the file manager and find the ZIP, normally in <strong>Downloads</strong>.</li><li>Right-click it and choose <strong>Extract Here</strong> or <strong>Extract…</strong>.</li><li>Open the folder <strong>cube-cases</strong>.</li></ol><p>Extract the files as your normal user, into a folder you own.</p></div>
@@ -53,7 +53,7 @@
   <div data-platform="linux" hidden><ol><li>Open the <strong>cube-cases</strong> folder in the file manager.</li><li>Right-click a blank area and choose <strong>Open in Terminal</strong>, if your desktop has it.</li><li>Otherwise, type <code>cd</code> and one space in Terminal, drag the folder into the window, and press <strong>Enter</strong>.</li></ol></div>
   <p>Check the folder with this command:</p>
   <div class="command"><div><span data-shell-label>Mac Terminal</span><button type="button" class="copy-command">Copy</button></div><pre><code data-command="list">ls</code></pre></div>
-  <div class="checkpoint"><strong>Check before continuing:</strong> the list shows <code>run.sh</code>, <code>run.ps1</code>, <code>cases</code> and <code>reference</code>.</div>
+  <div class="checkpoint"><strong>Check before continuing:</strong> the list shows <code>run.sh</code>, <code>run.ps1</code>, <code>cases</code>, <code>moving_cylinder</code>, <code>cavity</code>, <code>rotor</code>, <code>heated_cylinder</code> and <code>reference</code>.</div>
 </section>
 
 <section id="test" class="guide-step"><div class="step-heading"><span>3</span><h2>Run the short test</h2></div>
@@ -69,13 +69,13 @@
 </section>
 
 <section id="programs" class="guide-step"><h2>Optional: the example programs</h2>
-  <p>The CUBE image also holds 17 example programs (Fortran source code with a Makefile) for ICNS, CNS, ICMP, ICFSI and RTE. You build them inside the image, as shown on <a href="build.html">Build your own program</a>. To read them on your own computer, download <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-2026-b6d6cf6a/cube-example-programs-2026-b6d6cf6a.zip">cube-example-programs-2026-b6d6cf6a.zip</a> (4.2 MB). It is an exact copy of the examples inside the image.</p>
+  <p>The CUBE image also holds four example programs (Fortran source code with a Makefile) for ICMP, ICFSI and RTE. <strong>They are under testing and development:</strong> they run, but nobody has checked yet that their results are right. You build them inside the image, as shown on <a href="build.html">Build your own program</a>. To read them on your own computer, download <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-v0.14.0/cube-example-programs-v0.14.0.zip">cube-example-programs-v0.14.0.zip</a> (24 KB). It is an exact copy of the examples inside the image.</p>
 </section>
 
-<div class="terms"><strong>Terms of use.</strong> CUBE is free for non-commercial research and teaching only. Do not share the CUBE files; point others to this site instead. Every publication that uses CUBE results must cite N. Jansson, R. Bale, K. Onishi, M. Tsubokura, “CUBE: A scalable framework for large-scale industrial simulations”, IJHPCA 33(4), 678–698 (2019). The full terms are in <a href="LICENSE-CUBE.txt">LICENSE-CUBE.txt</a>.</div>
+<div class="terms"><strong>Terms of use.</strong> CUBE is free for non-commercial research and teaching only. Do not share the CUBE files; point others to this site instead. Every publication that uses CUBE results must cite N. Jansson, R. Bale, K. Onishi, M. Tsubokura, “CUBE: A scalable framework for large-scale industrial simulations”, IJHPCA 33(4), 678–698 (2019). The full terms are in <a href="LICENSE-CUBE.txt">LICENSE-CUBE.txt</a>. For any other use, <a href="contact.html">ask us</a>.</div>
 <p class="next-link">Next: <a href="run.html">Run a case</a></p>
 </main>
-<footer class="guide-footer"><p>CUBE version <code>2026-b6d6cf6a</code>. Workshop attendees: the original workshop guide is <a href="workshop-guide.html">here</a>.</p></footer>
+<footer class="guide-footer"><p>CUBE version <code>v0.14.0</code>. Workshop attendees: the original workshop guide is <a href="workshop-guide.html">here</a>.</p></footer>
 </div>
 <div id="copy-status" class="sr-only" role="status" aria-live="polite"></div>
 </body>

@@ -2,7 +2,7 @@
 // so a page only needs the parts it uses. The old one-page guide keeps its own copy (workshop-guide.js).
 (() => {
   'use strict';
-  const IMAGE = 'cube:2026-b6d6cf6a';
+  const IMAGE = 'cube:v0.14.0';
   const choices = {
     windows: {label:'Windows with an Intel or AMD processor', shell:'Windows PowerShell', arch:'amd64', enter:'Enter', launcher:'.\\run.ps1', list:'Get-ChildItem', progress:'Get-Content .\\runs\\NAME-OF-YOUR-RUN\\run.log -Wait'},
     'mac-arm': {label:'Mac with Apple Silicon', shell:'Mac Terminal', arch:'arm64', enter:'Return', launcher:'sh run.sh', list:'ls', progress:'tail -f runs/NAME-OF-YOUR-RUN/run.log'},

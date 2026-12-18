@@ -9,7 +9,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="preview-notice" id="preview-notice" hidden>Local preview of the CUBE site.</div>
 <header class="site-header"><a href="index.html" class="brand"><svg width="34" height="38" viewBox="0 0 34 38" aria-hidden="true"><path d="M17 2 32 10v18l-15 8L2 28V10Z" fill="#e9f3fa" stroke="#155e9b" stroke-width="2"/><path d="m2 10 15 8 15-8M17 18v18" fill="none" stroke="#155e9b" stroke-width="2"/></svg><span>CUBE <small>On your own computer · 2026</small></span></a><a class="header-help" href="help.html">Help</a></header>
-<nav class="site-nav" aria-label="Pages"><a href="index.html" aria-current="page">Home</a><a href="setup.html">Set up Docker</a><a href="get-cube.html">Get CUBE</a><a href="run.html">Run a case</a><a href="results.html">See results</a><a href="build.html">Build a program</a><a href="docs.html">Documentation</a><a href="downloads.html">Downloads</a><a href="help.html">Help</a></nav>
+<nav class="site-nav" aria-label="Pages"><a href="index.html" aria-current="page">Home</a><a href="setup.html">Set up Docker</a><a href="get-cube.html">Get CUBE</a><a href="run.html">Run a case</a><a href="results.html">See results</a><a href="build.html">Build a program</a><a href="docs.html">Documentation</a><a href="downloads.html">Downloads</a><a href="help.html">Help</a><a href="contact.html">Contact</a></nav>
 <div class="page-wrap">
 <details class="os-switch" id="picker" open><summary>Your computer: <strong data-computer-label>Mac with Apple Silicon</strong> <span class="os-change">(change)</span></summary>
 <p class="pick-first" data-no-choice hidden>Pick your computer, so that this site shows the right steps and commands.</p>
@@ -24,12 +24,13 @@
 <div class="boxes">
   <a class="box" href="setup.html"><strong>1. Set up Docker</strong><span>Check your computer, install Docker and check that it works.</span></a>
   <a class="box" href="get-cube.html"><strong>2. Get CUBE</strong><span>Get the CUBE image and the example files.</span></a>
-  <a class="box" href="run.html"><strong>3. Run a case</strong><span>Run the cylinder examples and change an input.</span></a>
+  <a class="box" href="run.html"><strong>3. Run a case</strong><span>Run the example cases and change an input.</span></a>
   <a class="box" href="results.html"><strong>4. See results</strong><span>Open the results in ParaView.</span></a>
   <a class="box" href="build.html"><strong>5. Build your own program</strong><span>Compile an example program with the CUBE library and change it.</span></a>
   <a class="box" href="docs.html"><strong>Documentation</strong><span>The parameter reference: every setting of the input file, with a search.</span></a>
   <a class="box" href="downloads.html"><strong>Downloads</strong><span>Every file in one place: CUBE, the examples, GridGene and ParaView.</span></a>
   <a class="box" href="help.html"><strong>Help</strong><span>What to do when something goes wrong.</span></a>
+  <a class="box" href="contact.html"><strong>Contact</strong><span>Ask a question, report a problem or ask for permission.</span></a>
 </div>
 <figure class="concept"><a href="assets/what-is-docker.svg" target="_blank"><img src="assets/what-is-docker.svg" alt="Docker runs the preinstalled CUBE program while inputs and results remain in a local folder." width="1040" height="420"></a><figcaption>Docker runs CUBE. Your input files and results stay in a normal folder on your computer. Select the picture to enlarge it.</figcaption></figure>
 <details class="glossary"><summary>Key terms</summary><dl><dt>Docker Desktop</dt><dd>An application you install on Windows or macOS. CUBE runs inside it.</dd><dt>Docker Engine</dt><dd>The Docker service on Linux. It runs in the background and is controlled from Terminal.</dd><dt>Docker image</dt><dd>A package that holds the compiled CUBE programs, the CUBE library and everything they need.</dd><dt>Container</dt><dd>A running copy of the image. The <code>docker run</code> command starts one, and Docker removes it when it stops. Your result files stay in your folder.</dd><dt>Terminal / PowerShell</dt><dd>An application for typing commands. This site gives every command you need.</dd></dl></details>
@@ -50,7 +51,7 @@ const OLD_ANCHORS = {
 (() => { const target = OLD_ANCHORS[location.hash.slice(1)]; if (target) location.replace(target); })();
 </script>
 </main>
-<footer class="guide-footer"><p>CUBE version <code>2026-b6d6cf6a</code>. Workshop attendees: the original workshop guide is <a href="workshop-guide.html">here</a>.</p></footer>
+<footer class="guide-footer"><p>CUBE version <code>v0.14.0</code>. Workshop attendees: the original workshop guide is <a href="workshop-guide.html">here</a>.</p></footer>
 </div>
 <div id="copy-status" class="sr-only" role="status" aria-live="polite"></div>
 </body>

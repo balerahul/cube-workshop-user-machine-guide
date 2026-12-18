@@ -1,6 +1,4 @@
-CUBE terms of use 
-
-Copyright (c) 2026, RIKEN. All rights reserved.
+CUBE terms of use
 
 This container image holds CUBE programs (cube, mpipost, p3dpost, mpipre, bcm_pre),
 the CUBE library (libbcm.a and its .mod files) and CUBE example programs
@@ -8,7 +6,7 @@ the CUBE library (libbcm.a and its .mod files) and CUBE example programs
 
 1. You may use the CUBE files free of charge for non-commercial research and teaching only.
    Any commercial use (paid work, a product, a service, or work done for a company)
-   needs written permission from the CUBE owners.
+   needs written permission first (see 6).
 2. You may change the example programs and build your own programs with the CUBE library,
    for your own research or teaching.
 3. You may not sell, share or publish the CUBE files, changed or unchanged,
@@ -19,9 +17,11 @@ the CUBE library (libbcm.a and its .mod files) and CUBE example programs
    N. Jansson, R. Bale, K. Onishi, M. Tsubokura, "CUBE: A scalable framework for
    large-scale industrial simulations", The International Journal of High Performance
    Computing Applications 33(4), 678-698 (2019). doi:10.1177/1094342018816377
-5. The CUBE files come "as is", with no warranty of any kind. The CUBE owners are not
-   liable for any damage or loss that comes from using them.
-6. For commercial use, redistribution or any other use, contact mtsubo@riken.jp, rahul.bale@riken.jp.
+5. The CUBE files come "as is", with no warranty of any kind. You use them at your own
+   risk: nobody who made or shared them is liable for any damage or loss that comes from
+   using them.
+6. For commercial use, redistribution or any other use, ask through the contact form:
+   https://balerahul.github.io/cube-workshop-user-machine-guide/help.html#contact
 
 Other software in this image keeps its own licence:
 - toml-f: MIT licence, in /opt/tomlf/licenses/toml-f/

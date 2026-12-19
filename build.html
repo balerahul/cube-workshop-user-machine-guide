@@ -17,12 +17,8 @@
 </details>
 <main id="main">
 <h1>Build your own program</h1>
-<p class="lead">The CUBE image also holds the CUBE library and a Fortran compiler. You can build the example programs, change them, and write your own program in the same way. You build and run everything inside the image.</p>
-<p>Do <a href="get-cube.html">Get CUBE</a> first. There are two groups of example programs:</p>
-<dl class="result-files">
-  <dt>ICNS and CNS</dt><dd>They are in the example cases ZIP. Each case has a program that does the same run as its input file.</dd>
-  <dt>ICMP, ICFSI and RTE</dt><dd>They are inside the image. They are <strong>under testing and development</strong>: they build and run, but nobody has checked yet that their results are right. Use them to learn how a program calls CUBE, not for results.</dd>
-</dl>
+<p class="lead">The CUBE image also holds the CUBE library and a Fortran compiler. Every example case has a Fortran program that does the same run as its input file. You can build these programs, change them, and write your own program in the same way. You build and run everything inside the image.</p>
+<p>Do <a href="get-cube.html">Get CUBE</a> first, because you need the CUBE image and the <code>cube-cases</code> folder.</p>
 
 <section id="shell" class="guide-step"><div class="step-heading"><span>1</span><h2>Open a shell inside the image</h2></div>
   <p>Open a command window in the <code>cube-cases</code> folder from Get CUBE. Then run:</p>
@@ -31,45 +27,37 @@
 </section>
 
 <section id="cases" class="guide-step"><div class="step-heading"><span>2</span><h2>Build and run a case as a program</h2></div>
-  <p>Each case folder holds <code>program_icns.f90</code>, <code>program_cns.f90</code> or both, and a <code>Makefile</code>. This example is the cavity:</p>
-  <div class="command"><div><span>Inside the container</span><button type="button" class="copy-command">Copy</button></div><pre><code>cd /work/cavity
+  <p>Each case folder holds <code>program_icns.f90</code>, <code>program_cns.f90</code> or both, and a <code>Makefile</code>. This example is the still cylinder, in the folder <code>cases</code>:</p>
+  <div class="command"><div><span>Inside the container</span><button type="button" class="copy-command">Copy</button></div><pre><code>cd /work/cases
 make CUBE_ICNS
 mpiexec --bind-to none --oversubscribe -n 4 ./CUBE_ICNS | tee run.log</code></pre></div>
-  <p>For the compressible solver, write <code>CUBE_CNS</code> in place of <code>CUBE_ICNS</code>. We ran every program and its input file for ten steps, and both wrote the same files. The cases are described on <a href="run.html#more">Run a case</a>.</p>
+  <p><code>make</code> finds CUBE with <code>pkg-config --cflags --libs bcm</code>. For the compressible solver, write <code>CUBE_CNS</code> in place of <code>CUBE_ICNS</code>.</p>
+  <div class="expected success"><span>A finished run ends with</span><pre><code> normal end.</code></pre><p>CUBE prints <code>normal end.</code> even when a run blew up. Search <code>run.log</code> for <code>NaN</code>; if it appears, the run failed.</p></div>
+  <p>The other cases (<code>cavity</code>, <code>moving_cylinder</code>, <code>rotor</code> and <code>heated_cylinder</code>) build and run in the same way, each in its own folder. We ran every program and its input file for ten steps, and both wrote the same files. The cases are described on <a href="run.html#more">Run a case</a>.</p>
   <p>The settings in the program have the same values as in the <code>.toml</code> file. Change one, run <code>make CUBE_ICNS</code> again, and start the program again.</p>
 </section>
 
-<section id="example" class="guide-step"><div class="step-heading"><span>3</span><h2>Build and run an example from the image</h2></div>
-  <p>The examples in <code>/opt/cube/examples</code> are read only. Copy one into <code>/work</code> first. This example is a dam break (ICMP, two fluids):</p>
-  <div class="command"><div><span>Inside the container</span><button type="button" class="copy-command">Copy</button></div><pre><code>cp -r /opt/cube/examples/ICMP/Dam_break /work/
-cd /work/Dam_break
-make</code></pre></div>
-  <p><code>make</code> builds the program <code>CUBE_ICMP</code>. The Makefiles find CUBE with <code>pkg-config --cflags --libs bcm</code>. Then run it with 4 MPI processes:</p>
-  <div class="command"><div><span>Inside the container</span><button type="button" class="copy-command">Copy</button></div><pre><code>mpiexec --bind-to none --oversubscribe -n 4 ./CUBE_ICMP | tee run.log</code></pre></div>
-  <div class="expected success"><span>A finished run ends with</span><pre><code> normal end.</code></pre><p>CUBE prints <code>normal end.</code> even when a run blew up. Search <code>run.log</code> for <code>NaN</code>; if it appears, the run failed.</p></div>
-</section>
-
-<section id="post" class="guide-step"><div class="step-heading"><span>4</span><h2>Look at the results</h2></div>
-  <p>The ICNS and CNS programs write the same files as the input files do, so use <a href="results.html">See the results</a> for them. The examples from the image write PLOT3D output into <code>./output/</code>. <code>mpipost</code> turns it into files that ParaView can open:</p>
+<section id="post" class="guide-step"><div class="step-heading"><span>3</span><h2>Look at the results</h2></div>
+  <p>A case program writes the same files as its input file does, so use <a href="results.html">See the results</a>.</p>
+  <p>If your own program writes PLOT3D output into <code>./output/</code>, <code>mpipost</code> turns it into files that ParaView can open, for example for step 20:</p>
   <div class="command"><div><span>Inside the container</span><button type="button" class="copy-command">Copy</button></div><pre><code>mpipost -m 1 -r output -o post -b 20 -e 20 -i 1</code></pre></div>
-  <p>For Dam_break, this writes <code>post/mesh.xyz</code> and <code>post/field_0000000020.q</code>. Open them with ParaView’s PLOT3D reader, as on <a href="results.html">See the results</a>: choose <code>mesh.xyz</code> first, then the <code>.q</code> file as the Q file. <code>p3dpost</code> is a second post-processing program in the image.</p>
-  <details><summary>mpipost crashes with -mb</summary><p>In this version, the option <code>-mb</code> (merge blocks) crashes <code>mpipost</code> on the ICMP Dam_break output. Leave it out.</p></details>
+  <p>Open the files in <code>post/</code> with ParaView’s PLOT3D reader, as on <a href="results.html">See the results</a>. <code>p3dpost</code> is a second post-processing program in the image.</p>
 </section>
 
-<section id="own" class="guide-step"><div class="step-heading"><span>5</span><h2>Write your own program</h2></div>
-  <p>Copy the example closest to your problem and change it. Each example folder holds its Fortran source (<code>.f90</code>), a <code>Makefile</code> and its input files.</p>
+<section id="own" class="guide-step"><div class="step-heading"><span>4</span><h2>Write your own program</h2></div>
+  <p>Copy the case closest to your problem and change its program. Each case folder holds its Fortran source (<code>.f90</code>), a <code>Makefile</code> and its input files.</p>
   <div class="result-files"><dl>
-    <dt>ICNS and CNS (one fluid)</dt><dd>cases, moving_cylinder, cavity, rotor, heated_cylinder: in the example cases ZIP</dd>
-    <dt>ICMP (two fluids)</dt><dd>Box_oscillation, Dam_break</dd>
-    <dt>ICFSI (fluid–structure)</dt><dd>Oscillating_disk</dd>
-    <dt>RTE (radiation and heat)</dt><dd>furnace_test</dd>
+    <dt>cases</dt><dd>still cylinder: ICNS and CNS</dd>
+    <dt>moving_cylinder</dt><dd>cylinder that moves along a set path: ICNS and CNS</dd>
+    <dt>cavity</dt><dd>box with a sliding lid, no body: ICNS and CNS</dd>
+    <dt>rotor</dt><dd>spinning two-blade rotor: ICNS (under testing)</dd>
+    <dt>heated_cylinder</dt><dd>hot cylinder: CNS (under testing)</dd>
   </dl></div>
-  <p>To read the ICMP, ICFSI and RTE examples on your own computer, download <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-v0.14.0/cube-example-programs-v0.14.0.zip">cube-example-programs-v0.14.0.zip</a> (24 KB). It is an exact copy of <code>/opt/cube/examples</code>.</p>
   <div class="terms"><strong>Terms of use.</strong> You may change the example programs and build your own programs with the CUBE library for non-commercial research and teaching. Do not share the CUBE files. The full terms are in <a href="LICENSE-CUBE.txt">LICENSE-CUBE.txt</a>. For any other use, <a href="contact.html">ask us</a>.</div>
 </section>
 <p class="next-link">Back to the <a href="index.html">start page</a></p>
 </main>
-<footer class="guide-footer"><p>CUBE version <code>v0.14.0</code>. Workshop attendees: the original workshop guide is <a href="workshop-guide.html">here</a>.</p></footer>
+<footer class="guide-footer"><p>CUBE version <code>v0.14.0</code>.</p></footer>
 </div>
 <div id="copy-status" class="sr-only" role="status" aria-live="polite"></div>
 </body>

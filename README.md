@@ -12,7 +12,6 @@ No CUBE source code, compiler or cluster account is needed.
 - `cube-v0.14.0-arm64.tar.gz`: the CUBE image for Apple Silicon Macs and ARM64 Linux.
 - `cube-v0.14.0-amd64.tar.gz`: the CUBE image for Windows, Intel Macs and Intel/AMD Linux.
 - `cube-example-cases-v0.14.0.zip`: five cases (input files and Fortran programs), parameter guides and launchers.
-- `cube-example-programs-v0.14.0.zip`: the ICMP, ICFSI and RTE programs from the image (under testing and development).
 - The matching `.sha256` files hold the download checksums.
 
 Load an image with `docker load -i cube-v0.14.0-<arch>.tar.gz`. The image is then called `cube:v0.14.0`.
@@ -23,12 +22,6 @@ CUBE may be used for non-commercial research and teaching only; see [LICENSE-CUB
 The repository contains only the public website and documentation. CUBE's
 implementation source is not included. GitHub's automatic “Source code”
 release links contain the website files; use the named files above to get CUBE.
-
-## For workshop attendees
-
-The CUBE workshop at IIT Madras (28–29 November 2026) used an earlier package:
-the [workshop release](https://github.com/balerahul/cube-workshop-user-machine-guide/releases/tag/workshop-2026-b6d6cf6a)
-and its [original guide](https://balerahul.github.io/cube-workshop-user-machine-guide/workshop-guide.html).
 
 ## Validation status
 
@@ -58,8 +51,7 @@ rebuild its PDF, then run the build command again.
 5. Reload the public site. Changes can take several minutes to appear.
 
 `styles.css` controls appearance. `guide.js` controls the computer selection
-and the commands shown for it. `workshop-guide.html`, `workshop-guide.js` and
-`config.js` are the frozen workshop guide. Images and illustrations are in `assets/`.
+and the commands shown for it. Images and illustrations are in `assets/`.
 
 ## GitHub Pages settings
 
@@ -73,12 +65,12 @@ The website's entry file is `index.html` in the repository root.
 1. Build and verify the replacement packages locally.
 2. Open **Releases → Draft a new release**. Choose a new version tag and
    target `main`; enter a title and notes describing the changes.
-3. Attach both architecture ZIPs and their matching `.sha256` files. Keep
-   large binaries out of the repository's normal file list.
+3. Attach both image `.tar.gz` files, the example cases ZIP and their matching
+   `.sha256` files. Keep large binaries out of the repository's normal file list.
 4. Publish the release after all attachments have finished uploading.
-5. Update `downloadBase` and, if needed, `bundles` in `config.js` to match
-   the new release and asset names. Retain the trailing `/` on the base URL.
-6. Wait for Pages to deploy, then test both public download buttons.
+5. Update the release links, sizes and checksums in `get-cube.html` and
+   `downloads.html` to match the new release and asset names.
+6. Wait for Pages to deploy, then test the public download links.
 
 Keep private solver source, build directories and simulation outputs outside
 this website repository. Publication of binary packages does not require

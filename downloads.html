@@ -20,13 +20,12 @@
 <p class="lead">Every file in one place. Each file has a SHA-256 checksum, which you can use to check that a download is complete. <a href="get-cube.html">Get CUBE</a> shows how to use the CUBE files.</p>
 
 <h2 id="cube">CUBE</h2>
-<p>The CUBE image holds the CUBE programs, the CUBE library and the example programs. Download the file for your computer and load it with <code>docker load -i</code>.</p>
+<p>The CUBE image holds the CUBE programs and the CUBE library. Download the file for your computer and load it with <code>docker load -i</code>.</p>
 <div class="command"><div><span>Or download it with Docker</span><button type="button" class="copy-command">Copy</button></div><pre><code>docker pull ghcr.io/balerahul/cube:v0.14.0</code></pre></div>
 <ul class="download-list">
-  <li data-file="cube-v0.14.0-arm64.tar.gz" data-bytes="199790736"><a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-v0.14.0/cube-v0.14.0-arm64.tar.gz">cube-v0.14.0-arm64.tar.gz</a> (200 MB): the CUBE image for Apple Silicon Macs and ARM64 Linux.<small>SHA-256: 735824a79c9531b90e771f2708f58eb258b4beea63fb667a944fa703a358690b · <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-v0.14.0/cube-v0.14.0-arm64.tar.gz.sha256">.sha256 file</a></small></li>
-  <li data-file="cube-v0.14.0-amd64.tar.gz" data-bytes="288309788"><a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-v0.14.0/cube-v0.14.0-amd64.tar.gz">cube-v0.14.0-amd64.tar.gz</a> (288 MB): the CUBE image for Windows, Intel Macs and Intel/AMD Linux.<small>SHA-256: 2259795ec8e1175fd995db6153ef723719598326010faedfd539ed8546956a6c · <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-v0.14.0/cube-v0.14.0-amd64.tar.gz.sha256">.sha256 file</a></small></li>
+  <li data-file="cube-v0.14.0-arm64.tar.gz" data-bytes="199765849"><a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-v0.14.0/cube-v0.14.0-arm64.tar.gz">cube-v0.14.0-arm64.tar.gz</a> (200 MB): the CUBE image for Apple Silicon Macs and ARM64 Linux.<small>SHA-256: d1e4adcdee68f4365d57d60528c88c0228388214935d42d751fb182e3e8e34e9 · <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-v0.14.0/cube-v0.14.0-arm64.tar.gz.sha256">.sha256 file</a></small></li>
+  <li data-file="cube-v0.14.0-amd64.tar.gz" data-bytes="288296313"><a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-v0.14.0/cube-v0.14.0-amd64.tar.gz">cube-v0.14.0-amd64.tar.gz</a> (288 MB): the CUBE image for Windows, Intel Macs and Intel/AMD Linux.<small>SHA-256: 8011a3bed6e4fd22f37a6b5928c9570fb03824c43011cc742717e7af40d8e2c6 · <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-v0.14.0/cube-v0.14.0-amd64.tar.gz.sha256">.sha256 file</a></small></li>
   <li data-file="cube-example-cases-v0.14.0.zip" data-bytes="674459"><a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-v0.14.0/cube-example-cases-v0.14.0.zip">cube-example-cases-v0.14.0.zip</a> (0.7 MB): five cases, each as an input file and as a Fortran program, with the parameter guides and the launchers. For every computer.<small>SHA-256: 92865d4607a0f47ff0de943c9eeca88f837ace9b50d485eafec7071c29f286c0 · <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-v0.14.0/cube-example-cases-v0.14.0.zip.sha256">.sha256 file</a></small></li>
-  <li data-file="cube-example-programs-v0.14.0.zip" data-bytes="24239"><a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-v0.14.0/cube-example-programs-v0.14.0.zip">cube-example-programs-v0.14.0.zip</a> (24 KB): the four example programs from the image (under testing and development), to read on your own computer. For every computer.<small>SHA-256: ce0f2c225d942100dd72c5e7e981b2a86b05d7220cbc0b386cf2f0b25bee8298 · <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/download/cube-v0.14.0/cube-example-programs-v0.14.0.zip.sha256">.sha256 file</a></small></li>
 </ul>
 <div class="terms"><strong>Terms of use.</strong> CUBE is free for non-commercial research and teaching only. Do not share the CUBE files; point others to this site instead. Every publication that uses CUBE results must cite N. Jansson, R. Bale, K. Onishi, M. Tsubokura, “CUBE: A scalable framework for large-scale industrial simulations”, IJHPCA 33(4), 678–698 (2019). The full terms are in <a href="LICENSE-CUBE.txt">LICENSE-CUBE.txt</a>. For any other use, <a href="contact.html">ask us</a>.</div>
 
@@ -40,11 +39,8 @@
 
 <h2 id="paraview">ParaView</h2>
 <p>ParaView shows CUBE results. Download it from <a href="https://www.paraview.org/download/">ParaView’s own download page</a>. <a href="results.html">See results</a> shows how to open CUBE output in it.</p>
-
-<h2 id="workshop">For workshop attendees</h2>
-<p>The CUBE workshop at IIT Madras (28–29 November 2026) used an earlier package. It is still available as the <a href="https://github.com/balerahul/cube-workshop-user-machine-guide/releases/tag/workshop-2026-b6d6cf6a">workshop release</a>, with the <a href="workshop-guide.html">original workshop guide</a>. New users should use the files above.</p>
 </main>
-<footer class="guide-footer"><p>CUBE version <code>v0.14.0</code>. Workshop attendees: the original workshop guide is <a href="workshop-guide.html">here</a>.</p></footer>
+<footer class="guide-footer"><p>CUBE version <code>v0.14.0</code>.</p></footer>
 </div>
 <div id="copy-status" class="sr-only" role="status" aria-live="polite"></div>
 </body>

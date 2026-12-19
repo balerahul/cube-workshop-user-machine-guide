@@ -1,5 +1,5 @@
 // Shared script for every page of the CUBE site. Every element it looks for is optional,
-// so a page only needs the parts it uses. The old one-page guide keeps its own copy (workshop-guide.js).
+// so a page only needs the parts it uses.
 (() => {
   'use strict';
   const IMAGE = 'cube:v0.14.0';

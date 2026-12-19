@@ -1,8 +1,8 @@
 CUBE terms of use
 
-This container image holds CUBE programs (cube, mpipost, p3dpost, mpipre, bcm_pre),
-the CUBE library (libbcm.a and its .mod files) and CUBE example programs
-(/opt/cube/examples). Together these are "the CUBE files".
+This container image holds CUBE programs (cube, mpipost, p3dpost, mpipre, bcm_pre)
+and the CUBE library (libbcm.a and its .mod files). Together with the example cases
+and their programs from the official CUBE download, these are "the CUBE files".
 
 1. You may use the CUBE files free of charge for non-commercial research and teaching only.
    Any commercial use (paid work, a product, a service, or work done for a company)
